@@ -1569,9 +1569,9 @@ function renderSettings() {
     }
     
     var result = { status:'ok', contractors: sheetToArr(ss,'Contractors'), suppliers: sheetToArr(ss,'Suppliers') };
-    return ContentService.createTextResponse(JSON.stringify(result));
+    return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
   } catch(err) {
-    return ContentService.createTextResponse(JSON.stringify({status:'error',message:err.toString()}));
+    return ContentService.createTextOutput(JSON.stringify({status:'error',message:err.toString()})).setMimeType(ContentService.MimeType.JSON);
   }
 }
 
@@ -1579,9 +1579,9 @@ function doGet(e) {
   if (e.parameter.callback) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var data = { status:'ok', contractors: sheetToArr(ss,'Contractors'), suppliers: sheetToArr(ss,'Suppliers') };
-    return ContentService.createTextResponse(e.parameter.callback+'('+JSON.stringify(data)+')');
+    return ContentService.createTextOutput(e.parameter.callback+'('+JSON.stringify(data)+')').setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
-  return ContentService.createTextResponse(JSON.stringify({status:'ok'}));
+  return ContentService.createTextOutput(JSON.stringify({status:'ok'})).setMimeType(ContentService.MimeType.JSON);
 }
 
 function upsertSheet(ss, name, records, cols) {
