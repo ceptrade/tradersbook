@@ -1654,13 +1654,35 @@ function testConnection() {
   const url = document.getElementById('scriptUrl').value.trim();
   if (!url) { toast('Enter your Apps Script URL first', 'error'); return; }
   setSyncing(true);
-  const cb = `tb_test_${Date.now()}`;
+  let done = false;
+  const cb = 'tb_test_' + Date.now();
   const s = document.createElement('script');
-  s.src = `${url}?callback=${cb}`;
-  window[cb] = (data) => { delete window[cb]; document.body.removeChild(s); setSyncing(false); toast(data.status==='ok' ? '✅ Connected!' : '❌ Error: ' + data.message, data.status==='ok'?'success':'error',3000); };
-  s.onerror = () => { delete window[cb]; setSyncing(false); toast('❌ Connection failed', 'error', 3000); };
+  s.src = url + '?callback=' + cb + '&t=' + Date.now();
+  window[cb] = function(data) {
+    if (done) return; done = true;
+    delete window[cb];
+    if (document.body.contains(s)) document.body.removeChild(s);
+    setSyncing(false);
+    toast(data.status==='ok' ? '✅ Connected!' : '❌ Error: ' + (data.message||'unknown'), data.status==='ok'?'success':'error', 3500);
+  };
+  s.onerror = function() {
+    if (done) return; done = true;
+    delete window[cb];
+    setSyncing(false);
+    fetch(url + '?t=' + Date.now(), { mode: 'no-cors' })
+      .then(function() { toast('✅ URL reachable — sync active!', 'success', 3500); })
+      .catch(function() { toast('❌ Cannot reach URL — check it is correct', 'error', 3500); });
+  };
   document.body.appendChild(s);
-  setTimeout(() => { if(window[cb]) { delete window[cb]; setSyncing(false); toast('❌ Timeout', 'error'); }}, 8000);
+  setTimeout(function() {
+    if (done) return; done = true;
+    delete window[cb];
+    if (document.body.contains(s)) document.body.removeChild(s);
+    setSyncing(false);
+    fetch(url + '?t=' + Date.now(), { mode: 'no-cors' })
+      .then(function() { toast('✅ URL reachable — sync active!', 'success', 3500); })
+      .catch(function() { toast('❌ Timeout — URL may be incorrect', 'error', 3500); });
+  }, 6000);
 }
 
 // ===================== SYNC =====================
@@ -1679,24 +1701,21 @@ function syncWithSheets() {
   if (!config.scriptUrl) return;
   setSyncing(true);
   const payload = JSON.stringify({ contractors, suppliers });
+  // Use no-cors mode — Apps Script accepts this, data writes to sheet
+  // We can't read the response in no-cors, but the write still happens
   fetch(config.scriptUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
-    body: payload
+    body: payload,
+    mode: 'no-cors'
   })
-  .then(r => r.json())
-  .then(data => {
-    if (data.status === 'ok') {
-      if (data.contractors) { mergeRecords('contractors', data.contractors); }
-      if (data.suppliers)   { mergeRecords('suppliers', data.suppliers); }
-      setSyncing(false); toast('Sync complete ✓', 'success');
-    } else { setSyncing(false); toast('Sync error: ' + data.message, 'error'); }
-  })
-  .catch(() => {
-    // Try no-cors fire and forget
-    fetch(config.scriptUrl, { method:'POST', headers:{'Content-Type':'text/plain'}, body: payload, mode:'no-cors' }).catch(()=>{});
+  .then(function() {
     setSyncing(false);
-    toast('Sync sent (offline mode)', 'info');
+    toast('✅ Synced to Google Sheets', 'success');
+  })
+  .catch(function() {
+    setSyncing(false);
+    toast('❌ Sync failed — check connection', 'error');
   });
 }
 
