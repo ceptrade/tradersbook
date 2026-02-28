@@ -1740,43 +1740,60 @@ function manualSync() {
 function syncWithSheets() {
   if (!config.scriptUrl) return;
   setSyncing(true);
+  syncBatch(contractors, 'contractors', function(ok1) {
+    if (!ok1) { setSyncing(false); toast('❌ Sync failed — contractors', 'error'); return; }
+    syncBatch(suppliers, 'suppliers', function(ok2) {
+      setSyncing(false);
+      if (ok2) toast('✅ Synced to Google Sheets!', 'success');
+      else toast('❌ Sync failed — suppliers', 'error');
+    });
+  });
+}
+
+function syncBatch(records, type, cb) {
+  if (!records || records.length === 0) { cb(true); return; }
+  var done = false;
+  var callbackName = 'tb_sync_' + type + '_' + Date.now();
+  var payload = {};
+  payload[type] = records;
+  var encoded = encodeURIComponent(JSON.stringify(payload));
+  var url = config.scriptUrl + '?callback=' + callbackName + '&data=' + encoded;
   
-  const payload = { contractors: contractors, suppliers: suppliers };
-  const encoded = encodeURIComponent(JSON.stringify(payload));
-  const cb = 'tb_sync_' + Date.now();
-  let done = false;
-  
-  const s = document.createElement('script');
-  s.src = config.scriptUrl + '?callback=' + cb + '&data=' + encoded;
-  
-  window[cb] = function(data) {
-    if (done) return; done = true;
-    delete window[cb];
-    if (document.body.contains(s)) document.body.removeChild(s);
-    setSyncing(false);
-    if (data && data.status === 'ok') {
-      toast('✅ Synced to Google Sheets!', 'success');
-    } else {
-      toast('⚠️ Sync error: ' + (data && data.message ? data.message : 'unknown'), 'error');
+  // If URL too long, split into chunks of 10
+  if (url.length > 6000 && records.length > 10) {
+    var chunks = [];
+    for (var i = 0; i < records.length; i += 10) chunks.push(records.slice(i, i+10));
+    var idx = 0;
+    function nextChunk() {
+      if (idx >= chunks.length) { cb(true); return; }
+      var p = {}; p[type] = chunks[idx++];
+      syncBatch(p[type], type, function(ok) { if (ok) nextChunk(); else cb(false); });
     }
+    nextChunk();
+    return;
+  }
+
+  var s = document.createElement('script');
+  s.src = url;
+  window[callbackName] = function(data) {
+    if (done) return; done = true;
+    delete window[callbackName];
+    if (document.body.contains(s)) document.body.removeChild(s);
+    cb(data && data.status === 'ok');
   };
-  
   s.onerror = function() {
     if (done) return; done = true;
-    delete window[cb];
-    setSyncing(false);
-    toast('❌ Sync failed — check URL in Settings', 'error');
+    delete window[callbackName];
+    if (document.body.contains(s)) document.body.removeChild(s);
+    cb(false);
   };
-  
   document.body.appendChild(s);
-  
   setTimeout(function() {
     if (done) return; done = true;
-    delete window[cb];
+    delete window[callbackName];
     if (document.body.contains(s)) document.body.removeChild(s);
-    setSyncing(false);
-    toast('⏱ Sync timed out — check your connection', 'error');
-  }, 15000);
+    cb(false);
+  }, 20000);
 }
 
 function mergeRecords(key, incoming) {
