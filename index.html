@@ -8,1088 +8,245 @@
 <meta name="theme-color" content="#0d1117">
 <title>TradeBook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:        #0d1117;
-  --card:      #161b22;
-  --card2:     #1c2128;
-  --border:    #21262d;
-  --border2:   #30363d;
-  --blue:      #4A90D9;
-  --blue-dim:  #2a5a9a;
-  --blue-glow: rgba(74,144,217,0.15);
-  --orange:    #f0883e;
-  --green:     #3fb950;
-  --red:       #f85149;
-  --amber:     #d29922;
-  --text:      #e6edf3;
-  --muted:     #7d8590;
-  --muted2:    #484f58;
-  --heading:   'Barlow Condensed', sans-serif;
-  --body:      'Barlow', sans-serif;
+  --bg:#0d1117; --card:#161b22; --card2:#1c2128;
+  --border:#21262d; --border2:#30363d;
+  --blue:#4A90D9; --blue-dim:#1a3a5c; --blue-glow:rgba(74,144,217,0.15);
+  --orange:#f0883e; --green:#3fb950; --red:#f85149; --amber:#d29922;
+  --text:#e6edf3; --muted:#7d8590; --muted2:#484f58;
+  --heading:'Barlow Condensed',sans-serif; --body:'Barlow',sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--body); overflow: hidden; }
-
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--body);overflow:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+input,select,textarea{font-family:var(--body);color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:9px;padding:11px 14px;width:100%;font-size:15px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+input::placeholder,textarea::placeholder{color:var(--muted2)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237d8590' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+select option{background:var(--card)}
+textarea{resize:vertical;min-height:80px}
+a{-webkit-tap-highlight-color:transparent;text-decoration:none}
+button{cursor:pointer;font-family:var(--heading)}
 
 /* LAYOUT */
-#app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-.screen { display: none; flex: 1; overflow-y: auto; padding-bottom: 80px; }
-.screen.active { display: block; }
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.screen{display:none;flex:1;overflow-y:auto;padding-bottom:75px}
+.screen.active{display:block}
 
-/* TOP BAR */
-.topbar {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 16px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-  position: relative;
-}
-.topbar::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--blue), transparent);
-  opacity: 0.4;
-}
-.topbar-title {
-  font-family: var(--heading);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.topbar-title span { color: var(--blue); }
-.sync-pill {
-  display: flex; align-items: center; gap: 6px;
-  background: var(--card2); border: 1px solid var(--border2);
-  border-radius: 20px; padding: 5px 12px;
-  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
-  color: var(--muted); cursor: pointer; transition: all 0.2s;
-  text-transform: uppercase;
-}
-.sync-pill:active { opacity: 0.7; }
-.sync-pill .dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--green); flex-shrink: 0;
-}
-.sync-pill.syncing .dot { animation: pulse 1s infinite; background: var(--blue); }
-.sync-pill.error .dot { background: var(--red); }
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+/* TOPBAR */
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:relative}
+.topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.4}
+.top-title{font-family:var(--heading);font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.top-title span{color:var(--blue)}
+.top-meta{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px}
 
 /* BOTTOM NAV */
-.bottom-nav {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  display: flex;
-  padding-bottom: env(safe-area-inset-bottom);
-  z-index: 100;
-  height: 65px;
-}
-.nav-item {
-  flex: 1; display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  gap: 3px; cursor: pointer; transition: all 0.15s;
-  position: relative; padding-top: 8px;
-}
-.nav-item .nav-icon { font-size: 20px; transition: transform 0.15s; }
-.nav-item .nav-label {
-  font-size: 9px; font-weight: 600; letter-spacing: 0.8px;
-  text-transform: uppercase; color: var(--muted); transition: color 0.15s;
-}
-.nav-item.active .nav-label { color: var(--blue); }
-.nav-item.active .nav-icon { transform: translateY(-1px); }
-.nav-item.active::after {
-  content: '';
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 28px; height: 2px;
-  background: var(--blue);
-  border-radius: 2px 2px 0 0;
-}
-.nav-item.add-btn .nav-icon {
-  background: var(--blue);
-  width: 38px; height: 38px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px; margin-top: -6px;
-  box-shadow: 0 4px 15px rgba(74,144,217,0.4);
-}
-
-/* SECTION HEADERS */
-.section-header {
-  padding: 20px 16px 8px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.section-title {
-  font-family: var(--heading);
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--muted);
-}
-.section-count {
-  font-size: 11px; font-weight: 600;
-  background: var(--card2); border: 1px solid var(--border);
-  border-radius: 10px; padding: 2px 8px;
-  color: var(--muted);
-}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;height:65px;padding-bottom:env(safe-area-inset-bottom);z-index:100}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding-top:8px;position:relative;border-top:2px solid transparent;transition:border-color .15s}
+.nav-item.active{border-top-color:var(--blue)}
+.nav-icon{font-size:20px;transition:transform .15s}
+.nav-label{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);transition:color .15s}
+.nav-item.active .nav-label{color:var(--blue)}
+.nav-add .nav-icon{background:var(--blue);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-top:-6px;box-shadow:0 4px 15px rgba(74,144,217,.4)}
 
 /* CARDS */
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin: 0 12px 10px;
-  overflow: hidden;
-  transition: border-color 0.2s, transform 0.15s;
-}
-.card:active { transform: scale(0.99); border-color: var(--blue-dim); }
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:0 12px 10px;overflow:hidden;transition:border-color .2s,transform .15s}
+.card:active{transform:scale(.99);border-color:var(--blue-dim)}
 
-/* CONTRACTOR CARD */
-.contractor-card { cursor: pointer; }
-.contractor-card-top {
-  padding: 14px 14px 10px;
-  display: flex; gap: 12px; align-items: flex-start;
-}
-.avatar {
-  width: 44px; height: 44px; border-radius: 10px;
-  background: var(--blue-dim);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--heading); font-size: 18px; font-weight: 800;
-  color: var(--text); flex-shrink: 0;
-  border: 1px solid var(--border2);
-}
-.contractor-info { flex: 1; min-width: 0; }
-.contractor-name {
-  font-family: var(--heading);
-  font-size: 17px; font-weight: 700;
-  letter-spacing: 0.5px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.contractor-trade {
-  font-size: 12px; color: var(--blue);
-  font-weight: 600; letter-spacing: 0.5px;
-}
-.contractor-specialty { font-size: 11px; color: var(--muted); }
-.status-badge {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
-  text-transform: uppercase; padding: 3px 8px;
-  border-radius: 5px; flex-shrink: 0; align-self: flex-start;
-}
-.badge-active   { background: rgba(63,185,80,0.15);  color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
-.badge-inactive { background: rgba(125,133,144,0.15); color: var(--muted); border: 1px solid var(--border2); }
-.badge-pending  { background: rgba(210,153,34,0.15); color: var(--amber); border: 1px solid rgba(210,153,34,0.3); }
-.badge-new      { background: rgba(74,144,217,0.15); color: var(--blue);  border: 1px solid rgba(74,144,217,0.3); }
+/* SECTION HEADER */
+.sec-hdr{padding:16px 16px 8px;display:flex;align-items:center;justify-content:space-between}
+.sec-ttl{font-family:var(--heading);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 
-.contractor-card-meta {
-  display: flex; gap: 6px; flex-wrap: wrap;
-  padding: 0 14px 10px;
-}
-.meta-chip {
-  display: flex; align-items: center; gap: 4px;
-  background: var(--card2); border: 1px solid var(--border);
-  border-radius: 6px; padding: 4px 8px;
-  font-size: 11px; color: var(--muted);
-}
-.meta-chip .chip-label { font-weight: 600; color: var(--text); }
-.stars { color: var(--amber); font-size: 11px; }
-
-.contractor-card-actions {
-  border-top: 1px solid var(--border);
-  display: flex;
-}
-.action-btn {
-  flex: 1; padding: 11px;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  font-family: var(--heading);
-  font-size: 13px; font-weight: 700; letter-spacing: 1px;
-  text-transform: uppercase; cursor: pointer;
-  transition: background 0.15s; background: none; border: none;
-  color: var(--muted); text-decoration: none;
-}
-.action-btn:first-child { border-right: 1px solid var(--border); }
-.action-btn.call { color: var(--green); }
-.action-btn.whatsapp { color: #25D366; }
-.action-btn:active { background: var(--card2); }
-
-/* INSURANCE ALERT STRIP */
-.alert-strip {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
-  padding: 5px 14px;
-  display: flex; align-items: center; gap: 6px;
-}
-.alert-strip.expired  { background: rgba(248,81,73,0.1);  color: var(--red);   border-top: 1px solid rgba(248,81,73,0.2); }
-.alert-strip.expiring { background: rgba(240,136,62,0.1); color: var(--orange); border-top: 1px solid rgba(240,136,62,0.2); }
-
-/* SUPPLIER CARD */
-.supplier-card { cursor: pointer; }
-.supplier-card-body {
-  padding: 14px;
-  display: flex; gap: 12px; align-items: center;
-}
-.supplier-avatar {
-  width: 44px; height: 44px; border-radius: 10px;
-  background: rgba(240,136,62,0.15); border: 1px solid rgba(240,136,62,0.25);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; flex-shrink: 0;
-}
-.supplier-name {
-  font-family: var(--heading); font-size: 17px; font-weight: 700;
-}
-.supplier-cat { font-size: 12px; color: var(--orange); font-weight: 600; }
-.supplier-meta { font-size: 11px; color: var(--muted); }
-
-/* SEARCH BAR */
-.search-wrap { padding: 12px 12px 4px; position: relative; }
-.search-input {
-  width: 100%; background: var(--card); border: 1px solid var(--border);
-  border-radius: 10px; padding: 10px 14px 10px 38px;
-  color: var(--text); font-family: var(--body); font-size: 14px;
-  outline: none; transition: border-color 0.2s;
-}
-.search-input:focus { border-color: var(--blue); }
-.search-input::placeholder { color: var(--muted2); }
-.search-icon {
-  position: absolute; left: 22px; top: 50%; transform: translateY(-50%);
-  color: var(--muted); font-size: 16px; pointer-events: none;
-}
+/* SEARCH */
+.search-wrap{padding:12px 12px 4px;position:relative}
+.search-icon{position:absolute;left:22px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none}
+.search-wrap input{padding-left:38px}
 
 /* FILTER TABS */
-.filter-tabs {
-  display: flex; gap: 6px; padding: 8px 12px 6px;
-  overflow-x: auto; scrollbar-width: none;
-}
-.filter-tabs::-webkit-scrollbar { display: none; }
-.filter-tab {
-  flex-shrink: 0; padding: 5px 12px;
-  border-radius: 7px; font-size: 11px; font-weight: 700;
-  letter-spacing: 0.8px; text-transform: uppercase;
-  cursor: pointer; transition: all 0.15s;
-  background: var(--card2); border: 1px solid var(--border);
-  color: var(--muted);
-}
-.filter-tab.active { background: var(--blue-dim); border-color: var(--blue); color: var(--text); }
+.filter-row{display:flex;gap:6px;padding:6px 12px;overflow-x:auto;scrollbar-width:none}
+.filter-row::-webkit-scrollbar{display:none}
+.ftab{flex-shrink:0;padding:5px 12px;border-radius:7px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;background:var(--card2);border:1px solid var(--border);color:var(--muted);transition:all .15s}
+.ftab.active{background:var(--blue-dim);border-color:var(--blue);color:var(--text)}
 
-/* DASHBOARD */
-.dash-hero {
-  padding: 20px 16px 10px;
-  background: linear-gradient(135deg, var(--card) 0%, #0d1520 100%);
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 6px;
-}
-.dash-greeting {
-  font-family: var(--heading);
-  font-size: 13px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--muted);
-  margin-bottom: 4px;
-}
-.dash-title {
-  font-family: var(--heading);
-  font-size: 28px; font-weight: 800;
-  letter-spacing: 1px; color: var(--text);
-}
-.dash-title span { color: var(--blue); }
+/* CONTRACTOR CARD */
+.c-card-top{padding:14px 14px 10px;display:flex;gap:12px;align-items:flex-start}
+.avatar{width:44px;height:44px;border-radius:10px;background:var(--blue-dim);display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-size:18px;font-weight:800;flex-shrink:0;border:1px solid var(--border2)}
+.c-name{font-family:var(--heading);font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-trade{font-size:12px;color:var(--blue);font-weight:600}
+.c-meta{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.chip{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:11px;color:var(--muted)}
+.chip b{color:var(--text);font-weight:600}
+.ins-strip{font-size:11px;font-weight:600;padding:5px 14px;display:flex;align-items:center;gap:6px}
+.ins-exp{background:rgba(248,81,73,.1);color:var(--red);border-top:1px solid rgba(248,81,73,.2)}
+.ins-soon{background:rgba(240,136,62,.1);color:var(--orange);border-top:1px solid rgba(240,136,62,.2)}
+.c-actions{border-top:1px solid var(--border);display:flex}
+.act-btn{flex:1;padding:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--heading);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:none;border:none;transition:background .15s}
+.act-btn:active{background:var(--card2)}
+.act-call{color:var(--green)}.act-wa{color:#25D366}.act-dim{color:var(--muted);opacity:.35;cursor:default}
 
-.stats-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 8px; padding: 0 12px 4px;
-}
-.stat-card {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; padding: 16px 14px;
-  position: relative; overflow: hidden;
-}
-.stat-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 2px;
-}
-.stat-card.blue::before   { background: var(--blue); }
-.stat-card.green::before  { background: var(--green); }
-.stat-card.orange::before { background: var(--orange); }
-.stat-card.red::before    { background: var(--red); }
-.stat-num {
-  font-family: var(--heading);
-  font-size: 36px; font-weight: 800; line-height: 1;
-  margin-bottom: 4px;
-}
-.stat-card.blue .stat-num   { color: var(--blue); }
-.stat-card.green .stat-num  { color: var(--green); }
-.stat-card.orange .stat-num { color: var(--orange); }
-.stat-card.red .stat-num    { color: var(--red); }
-.stat-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
-  text-transform: uppercase; color: var(--muted);
-}
+/* BADGE */
+.badge{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:5px;flex-shrink:0;align-self:flex-start}
+.badge-active{background:rgba(63,185,80,.15);color:var(--green);border:1px solid rgba(63,185,80,.3)}
+.badge-inactive{background:rgba(125,133,144,.15);color:var(--muted);border:1px solid var(--border2)}
+.badge-pending{background:rgba(210,153,34,.15);color:var(--amber);border:1px solid rgba(210,153,34,.3)}
+.badge-new{background:rgba(74,144,217,.15);color:var(--blue);border:1px solid rgba(74,144,217,.3)}
+
+/* SUPPLIER CARD */
+.s-avatar{width:44px;height:44px;border-radius:10px;background:rgba(240,136,62,.15);border:1px solid rgba(240,136,62,.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 4px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 14px;border-top-width:2px}
+.stat-num{font-family:var(--heading);font-size:36px;font-weight:800;line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
 
 /* ALERT CARDS */
-.alert-card {
-  margin: 0 12px 8px;
-  border-radius: 10px; padding: 12px 14px;
-  display: flex; align-items: center; gap: 10px;
-  border: 1px solid;
-}
-.alert-card.red    { background: rgba(248,81,73,0.08);  border-color: rgba(248,81,73,0.25);  }
-.alert-card.orange { background: rgba(240,136,62,0.08); border-color: rgba(240,136,62,0.25); }
-.alert-card.amber  { background: rgba(210,153,34,0.08); border-color: rgba(210,153,34,0.25); }
-.alert-card.blue   { background: rgba(74,144,217,0.08); border-color: rgba(74,144,217,0.25); }
-.alert-icon { font-size: 18px; flex-shrink: 0; }
-.alert-text { flex: 1; }
-.alert-title { font-size: 13px; font-weight: 600; }
-.alert-card.red    .alert-title { color: var(--red); }
-.alert-card.orange .alert-title { color: var(--orange); }
-.alert-card.amber  .alert-title { color: var(--amber); }
-.alert-card.blue   .alert-title { color: var(--blue); }
-.alert-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
-.alert-count {
-  font-family: var(--heading); font-size: 22px; font-weight: 800;
-  flex-shrink: 0;
-}
-.alert-card.red    .alert-count { color: var(--red); }
-.alert-card.orange .alert-count { color: var(--orange); }
-.alert-card.amber  .alert-count { color: var(--amber); }
-.alert-card.blue   .alert-count { color: var(--blue); }
+.alert-card{margin:0 12px 8px;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid;cursor:pointer}
+.alert-ttl{font-size:13px;font-weight:600}
+.alert-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.alert-num{font-family:var(--heading);font-size:22px;font-weight:800;flex-shrink:0}
 
 /* FORM */
-.form-screen { padding: 0 12px 20px; }
-.form-group { margin-bottom: 14px; }
-.form-label {
-  display: block; font-size: 10px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 6px;
-}
-.form-input, .form-select, .form-textarea {
-  width: 100%; background: var(--card);
-  border: 1px solid var(--border); border-radius: 9px;
-  padding: 11px 14px; color: var(--text);
-  font-family: var(--body); font-size: 15px;
-  outline: none; transition: border-color 0.2s;
-  appearance: none; -webkit-appearance: none;
-}
-.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--blue); }
-.form-input::placeholder { color: var(--muted2); }
-.form-textarea { resize: vertical; min-height: 80px; }
-.form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237d8590' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.form-section-title {
-  font-family: var(--heading); font-size: 11px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: var(--blue); margin: 20px 0 12px;
-  padding-bottom: 6px; border-bottom: 1px solid var(--border);
-}
-.type-toggle {
-  display: flex; background: var(--card); border: 1px solid var(--border);
-  border-radius: 9px; padding: 3px; gap: 3px; margin-bottom: 16px;
-}
-.type-btn {
-  flex: 1; padding: 9px; border-radius: 7px;
-  font-family: var(--heading); font-size: 13px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
-  transition: all 0.2s; border: none; background: none;
-  color: var(--muted);
-}
-.type-btn.active { background: var(--blue); color: white; }
+.form-wrap{padding:0 12px 20px}
+.form-sec{font-family:var(--heading);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin:20px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.type-toggle{display:flex;background:var(--card);border:1px solid var(--border);border-radius:9px;padding:3px;gap:3px;margin:12px 12px 0}
+.type-btn{flex:1;padding:9px;border-radius:7px;font-family:var(--heading);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;background:none;color:var(--muted);transition:all .2s}
+.type-btn.active{background:var(--blue);color:white}
+.save-btn{width:100%;padding:16px;background:var(--blue);border:none;border-radius:11px;font-family:var(--heading);font-size:16px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:white;margin-top:10px;box-shadow:0 4px 20px rgba(74,144,217,.35);transition:all .2s}
+.save-btn:active{transform:scale(.98);opacity:.85}
+.del-btn{width:100%;padding:13px;background:transparent;border:1px solid rgba(248,81,73,.3);border-radius:11px;font-family:var(--heading);font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-top:8px;transition:all .2s}
+.del-btn:active{background:rgba(248,81,73,.1)}
 
-/* SAVE BUTTON */
-.save-btn {
-  width: 100%; padding: 16px;
-  background: var(--blue);
-  border: none; border-radius: 11px;
-  font-family: var(--heading); font-size: 16px; font-weight: 800;
-  letter-spacing: 2px; text-transform: uppercase;
-  color: white; cursor: pointer; margin-top: 10px;
-  transition: all 0.2s;
-  box-shadow: 0 4px 20px rgba(74,144,217,0.35);
-}
-.save-btn:active { transform: scale(0.98); opacity: 0.85; }
+/* OVERLAY */
+.overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:150;overflow-y:auto;padding-bottom:80px}
+.overlay.open{display:block}
+.overlay-topbar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.back-btn{font-size:13px;font-weight:600;color:var(--blue);background:none;border:none;padding:0}
 
-/* DELETE BUTTON */
-.delete-btn {
-  width: 100%; padding: 13px;
-  background: transparent;
-  border: 1px solid rgba(248,81,73,0.3); border-radius: 11px;
-  font-family: var(--heading); font-size: 14px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--red); cursor: pointer; margin-top: 8px;
-  transition: all 0.2s;
-}
-.delete-btn:active { background: rgba(248,81,73,0.1); }
-
-/* DETAIL VIEW */
-.detail-screen { display: none; }
-.detail-screen.active { display: block; }
-.detail-hero {
-  background: linear-gradient(135deg, var(--card) 0%, #0d1520 100%);
-  padding: 16px 16px 20px;
-  border-bottom: 1px solid var(--border);
-}
-.detail-back {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 13px; font-weight: 600; color: var(--blue);
-  cursor: pointer; margin-bottom: 14px;
-  background: none; border: none; padding: 0;
-}
-.detail-name {
-  font-family: var(--heading); font-size: 26px; font-weight: 800;
-  letter-spacing: 0.5px; margin-bottom: 4px;
-}
-.detail-trade {
-  font-size: 14px; color: var(--blue); font-weight: 600;
-  margin-bottom: 12px;
-}
-.detail-actions { display: flex; gap: 8px; }
-.detail-action-btn {
-  flex: 1; padding: 11px; border-radius: 9px;
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  font-family: var(--heading); font-size: 13px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase;
-  cursor: pointer; border: none; text-decoration: none;
-  transition: opacity 0.2s;
-}
-.detail-action-btn:active { opacity: 0.7; }
-.btn-call     { background: rgba(63,185,80,0.15);  color: var(--green);  border: 1px solid rgba(63,185,80,0.3); }
-.btn-whatsapp { background: rgba(37,211,102,0.15); color: #25D366;       border: 1px solid rgba(37,211,102,0.3); }
-.btn-edit     { background: rgba(74,144,217,0.15); color: var(--blue);   border: 1px solid rgba(74,144,217,0.3); }
-.btn-email    { background: rgba(240,136,62,0.15); color: var(--orange); border: 1px solid rgba(240,136,62,0.3); }
-
-.detail-fields { padding: 16px; }
-.detail-field-group {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 11px; overflow: hidden; margin-bottom: 10px;
-}
-.detail-field {
-  padding: 12px 14px;
-  display: flex; justify-content: space-between; align-items: flex-start;
-  border-bottom: 1px solid var(--border);
-}
-.detail-field:last-child { border-bottom: none; }
-.detail-field-key {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.8px;
-  text-transform: uppercase; color: var(--muted); flex-shrink: 0;
-  margin-right: 12px; min-width: 100px;
-}
-.detail-field-val { font-size: 14px; color: var(--text); text-align: right; word-break: break-word; }
-.detail-field-val.link { color: var(--blue); }
+/* DETAIL */
+.detail-hero{background:linear-gradient(135deg,var(--card) 0%,#0d1520 100%);padding:16px 16px 20px;border-bottom:1px solid var(--border)}
+.detail-name{font-family:var(--heading);font-size:26px;font-weight:800;letter-spacing:.5px;margin-bottom:4px}
+.detail-trade{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:8px}
+.detail-actions{display:flex;gap:8px;margin-top:14px}
+.d-btn{flex:1;padding:11px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--heading);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;transition:opacity .2s}
+.d-btn:active{opacity:.7}
+.btn-call{background:rgba(63,185,80,.15);color:var(--green);border:1px solid rgba(63,185,80,.3)!important}
+.btn-wa{background:rgba(37,211,102,.15);color:#25D366;border:1px solid rgba(37,211,102,.3)!important}
+.btn-email{background:rgba(240,136,62,.15);color:var(--orange);border:1px solid rgba(240,136,62,.3)!important}
+.btn-edit{background:rgba(74,144,217,.15);color:var(--blue);border:1px solid rgba(74,144,217,.3)!important}
+.detail-fields{padding:0 16px 16px}
+.field-group{background:var(--card);border:1px solid var(--border);border-radius:11px;overflow:hidden;margin-bottom:10px}
+.field-row{padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--border)}
+.field-row:last-child{border-bottom:none}
+.field-key{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);flex-shrink:0;margin-right:12px;min-width:90px}
+.field-val{font-size:14px;text-align:right;word-break:break-word}
+.fsec{font-family:var(--heading);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin:16px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
 
 /* LOG */
-.log-wrap { padding: 0 12px 10px; }
-.log-entry {
-  display: flex; gap: 10px; padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-.log-entry:last-child { border-bottom: none; }
-.log-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--blue); flex-shrink: 0; margin-top: 5px;
-}
-.log-ts { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
-.log-note { font-size: 13px; }
+.log-entry{display:flex;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border)}
+.log-entry:last-child{border-bottom:none}
+.log-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px}
+.log-ts{font-size:11px;color:var(--muted);margin-bottom:2px}
+.log-note{font-size:13px}
 
 /* SETTINGS */
-.settings-card {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; margin: 0 12px 10px; overflow: hidden;
-}
-.settings-card-header {
-  padding: 14px 16px 10px;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--heading); font-size: 14px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase; color: var(--text);
-  display: flex; align-items: center; gap: 8px;
-}
-.settings-row {
-  padding: 13px 16px;
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.settings-row:last-child { border-bottom: none; }
-.settings-row-label { font-size: 14px; }
-.settings-row-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
-
-/* TOGGLE */
-.toggle { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
-.toggle input { opacity: 0; width: 0; height: 0; }
-.toggle-slider {
-  position: absolute; inset: 0; border-radius: 24px;
-  background: var(--border2); cursor: pointer; transition: 0.2s;
-}
-.toggle-slider::before {
-  content: ''; position: absolute;
-  width: 18px; height: 18px; border-radius: 50%;
-  background: white; left: 3px; top: 3px;
-  transition: 0.2s;
-}
-.toggle input:checked + .toggle-slider { background: var(--blue); }
-.toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
-
-/* SETUP STEPS */
-.setup-step {
-  display: flex; gap: 12px; padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-}
-.setup-step:last-child { border-bottom: none; }
-.step-num {
-  width: 24px; height: 24px; border-radius: 50%;
-  background: var(--blue-dim); color: var(--blue);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--heading); font-size: 13px; font-weight: 800;
-  flex-shrink: 0;
-}
-.step-text { font-size: 13px; line-height: 1.5; color: var(--muted); }
-.step-text strong { color: var(--text); }
-
-/* CHIPS */
-.chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 14px; }
-.chip {
-  background: var(--card2); border: 1px solid var(--border2);
-  border-radius: 6px; padding: 4px 10px;
-  font-size: 12px; color: var(--text);
-  display: flex; align-items: center; gap: 6px;
-}
-.chip-remove { color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; }
-.chip-remove:hover { color: var(--red); }
-.chip-add-wrap { padding: 0 16px 14px; display: flex; gap: 8px; }
-.chip-add-input {
-  flex: 1; background: var(--card2); border: 1px solid var(--border);
-  border-radius: 7px; padding: 8px 12px;
-  color: var(--text); font-family: var(--body); font-size: 13px; outline: none;
-}
-.chip-add-btn {
-  background: var(--blue-dim); border: 1px solid var(--blue);
-  border-radius: 7px; padding: 8px 14px;
-  color: var(--blue); font-family: var(--heading); font-size: 12px;
-  font-weight: 700; letter-spacing: 1px; cursor: pointer;
-}
-
-/* URL INPUT */
-.url-input-wrap { padding: 12px 16px 14px; }
-.url-input {
-  width: 100%; background: var(--card2);
-  border: 1px solid var(--border); border-radius: 8px;
-  padding: 10px 12px; color: var(--text);
-  font-family: var(--body); font-size: 12px;
-  outline: none; transition: border-color 0.2s;
-  word-break: break-all;
-}
-.url-input:focus { border-color: var(--blue); }
-.test-btn {
-  width: 100%; margin-top: 8px; padding: 11px;
-  background: var(--card2); border: 1px solid var(--border);
-  border-radius: 8px; color: var(--blue);
-  font-family: var(--heading); font-size: 13px; font-weight: 700;
-  letter-spacing: 1px; cursor: pointer; transition: all 0.2s;
-}
-.test-btn:active { border-color: var(--blue); }
+.set-card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:0 12px 10px;overflow:hidden}
+.set-hdr{padding:14px 16px 10px;border-bottom:1px solid var(--border);font-family:var(--heading);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.set-row{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.set-row:last-child{border-bottom:none}
+.chips-wrap{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 6px}
+.chip-tag{background:var(--card2);border:1px solid var(--border2);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--text);display:flex;align-items:center;gap:6px}
+.chip-x{color:var(--muted);cursor:pointer;font-size:14px;line-height:1}
+.chip-x:hover{color:var(--red)}
+.chip-add{display:flex;gap:8px;padding:6px 16px 14px}
+.chip-input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-size:13px}
+.chip-btn{background:var(--blue-dim);border:1px solid var(--blue);border-radius:7px;padding:8px 14px;color:var(--blue);font-family:var(--heading);font-size:12px;font-weight:700;letter-spacing:1px}
 
 /* TOAST */
-#toast {
-  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: var(--card2); border: 1px solid var(--border2);
-  border-radius: 10px; padding: 10px 18px;
-  font-size: 13px; font-weight: 600;
-  opacity: 0; transition: all 0.3s; z-index: 999;
-  white-space: nowrap; pointer-events: none;
-}
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-#toast.success { border-color: var(--green); color: var(--green); }
-#toast.error   { border-color: var(--red);   color: var(--red);   }
-#toast.info    { border-color: var(--blue);   color: var(--blue);  }
+#toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.success{border-color:var(--green);color:var(--green)}
+#toast.error{border-color:var(--red);color:var(--red)}
+#toast.info{border-color:var(--blue);color:var(--blue)}
 
 /* MODAL */
-.modal-overlay {
-  display: none; position: fixed; inset: 0;
-  background: rgba(0,0,0,0.7); z-index: 200;
-  align-items: flex-end; justify-content: center;
-}
-.modal-overlay.open { display: flex; }
-.modal {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 16px 16px 0 0;
-  width: 100%; max-height: 80vh; overflow-y: auto;
-  padding: 20px 16px 40px;
-}
-.modal-title {
-  font-family: var(--heading); font-size: 18px; font-weight: 800;
-  letter-spacing: 1px; margin-bottom: 16px;
-}
-.modal-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.modal-btn {
-  padding: 14px; border-radius: 10px;
-  font-family: var(--heading); font-size: 14px; font-weight: 700;
-  letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
-  border: none; transition: opacity 0.15s;
-}
-.modal-btn:active { opacity: 0.7; }
-.modal-btn.danger  { background: var(--red);    color: white; }
-.modal-btn.cancel  { background: var(--card2);  color: var(--muted); border: 1px solid var(--border2); }
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px 16px 0 0;width:100%;padding:20px 16px 40px}
+.modal-title{font-family:var(--heading);font-size:18px;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+.modal-body{font-size:14px;color:var(--muted);line-height:1.5;margin-bottom:16px}
+.modal-btns{display:flex;flex-direction:column;gap:8px}
+.mbtn{padding:14px;border-radius:10px;font-family:var(--heading);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;transition:opacity .15s}
+.mbtn:active{opacity:.7}
+.mbtn-danger{background:var(--red);color:white}
+.mbtn-cancel{background:var(--card2);color:var(--muted);border:1px solid var(--border2)!important}
 
 /* EMPTY STATE */
-.empty-state {
-  text-align: center; padding: 50px 30px;
-  color: var(--muted);
-}
-.empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
-.empty-title { font-family: var(--heading); font-size: 18px; font-weight: 700; letter-spacing: 1px; }
-.empty-sub { font-size: 13px; margin-top: 6px; }
-
-/* APPS SCRIPT CODE */
-.code-block {
-  background: #0d1117; border: 1px solid var(--border);
-  border-radius: 8px; padding: 12px;
-  font-family: monospace; font-size: 10px; line-height: 1.6;
-  color: #7ee787; overflow-x: auto;
-  white-space: pre; margin: 8px 16px 14px;
-  max-height: 200px; overflow-y: auto;
-}
-.copy-code-btn {
-  margin: 0 16px 14px;
-  padding: 9px 14px; border-radius: 7px;
-  background: var(--card2); border: 1px solid var(--border);
-  color: var(--blue); font-family: var(--heading);
-  font-size: 12px; font-weight: 700; letter-spacing: 1px;
-  cursor: pointer; width: calc(100% - 32px);
-}
-
-/* DIVIDER */
-.divider { height: 1px; background: var(--border); margin: 4px 12px; }
-
-/* PROGRESS INDICATOR */
-.no-results {
-  text-align: center; padding: 30px;
-  color: var(--muted); font-size: 13px;
-}
+.empty{text-align:center;padding:50px 30px;color:var(--muted)}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:.5}
+.empty-title{font-family:var(--heading);font-size:18px;font-weight:700;letter-spacing:1px}
+.empty-sub{font-size:13px;margin-top:6px}
 </style>
 </head>
 <body>
 <div id="app">
-
-  <!-- TOP BAR -->
   <div class="topbar">
-    <div class="topbar-title">Trade<span>Book</span></div>
-    <div class="sync-pill" id="syncPill" onclick="manualSync()">
-      <div class="dot"></div>
-      <span id="syncLabel">Sync</span>
-    </div>
+    <div class="top-title">Trade<span>Book</span></div>
+    <div class="top-meta" id="topMeta">Loading…</div>
   </div>
 
   <!-- SCREENS -->
+  <div class="screen active" id="screen-dash"></div>
+  <div class="screen" id="screen-contractors"></div>
+  <div class="screen" id="screen-suppliers"></div>
+  <div class="screen" id="screen-settings"></div>
 
-  <!-- DASHBOARD -->
-  <div class="screen active" id="screen-dash">
-    <div class="dash-hero">
-      <div class="dash-greeting" id="dashGreeting">Good morning</div>
-      <div class="dash-title">Your <span>Site</span> Overview</div>
+  <!-- BOTTOM NAV -->
+  <div class="nav">
+    <div class="nav-item active" id="nav-dash" onclick="goTo('dash')">
+      <div class="nav-icon">🏠</div><div class="nav-label">Home</div>
     </div>
-
-    <div class="section-header" style="padding-top:14px">
-      <div class="section-title">At a glance</div>
+    <div class="nav-item" id="nav-contractors" onclick="goTo('contractors')">
+      <div class="nav-icon">👷</div><div class="nav-label">Trades</div>
     </div>
-
-    <div class="stats-grid">
-      <div class="stat-card blue">
-        <div class="stat-num" id="statTotal">0</div>
-        <div class="stat-label">Total Contractors</div>
-      </div>
-      <div class="stat-card orange">
-        <div class="stat-num" id="statSuppliers">0</div>
-        <div class="stat-label">Suppliers</div>
-      </div>
-      <div class="stat-card red">
-        <div class="stat-num" id="statInsurance">0</div>
-        <div class="stat-label">Insurance Alerts</div>
-      </div>
-      <div class="stat-card green">
-        <div class="stat-num" id="statActive">0</div>
-        <div class="stat-label">Active Trades</div>
-      </div>
+    <div class="nav-item" id="nav-suppliers" onclick="goTo('suppliers')">
+      <div class="nav-icon">📦</div><div class="nav-label">Suppliers</div>
     </div>
-
-    <div class="section-header" style="padding-top:16px">
-      <div class="section-title">Alerts & Flags</div>
+    <div class="nav-item nav-add" onclick="openAddForm(null,null)">
+      <div class="nav-icon">➕</div><div class="nav-label">Add</div>
     </div>
-    <div id="alertsContainer">
-      <!-- Alerts injected here -->
+    <div class="nav-item" id="nav-settings" onclick="goTo('settings')">
+      <div class="nav-icon">⚙️</div><div class="nav-label">Settings</div>
     </div>
-
-    <div class="section-header" style="padding-top:4px">
-      <div class="section-title">Recent Contractors</div>
-    </div>
-    <div id="recentContractors"></div>
-  </div>
-
-  <!-- CONTRACTORS -->
-  <div class="screen" id="screen-contractors">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input class="search-input" id="contractorSearch" placeholder="Search name, trade, area…" oninput="renderContractors()">
-    </div>
-    <div class="filter-tabs" id="tradeFilters">
-      <div class="filter-tab active" data-trade="all" onclick="setTradeFilter(this)">All</div>
-    </div>
-    <div id="contractorsList"></div>
-  </div>
-
-  <!-- SUPPLIERS -->
-  <div class="screen" id="screen-suppliers">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input class="search-input" id="supplierSearch" placeholder="Search supplier, category…" oninput="renderSuppliers()">
-    </div>
-    <div class="filter-tabs" id="catFilters">
-      <div class="filter-tab active" data-cat="all" onclick="setCatFilter(this)">All</div>
-    </div>
-    <div id="suppliersList"></div>
-  </div>
-
-  <!-- ADD -->
-  <div class="screen" id="screen-add">
-    <div class="type-toggle" style="margin:12px 12px 0">
-      <button class="type-btn active" id="addTypeContractor" onclick="setAddType('contractor')">👷 Contractor</button>
-      <button class="type-btn" id="addTypeSupplier" onclick="setAddType('supplier')">📦 Supplier</button>
-    </div>
-    <div class="form-screen" id="addFormContractor">
-      <div class="form-section-title">Basic Info</div>
-      <div class="form-group">
-        <label class="form-label">Full Name / Company *</label>
-        <input class="form-input" id="add_name" placeholder="e.g. J&B Roofing Ltd">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Trade Type</label>
-          <select class="form-select" id="add_trade"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Specialty</label>
-          <input class="form-input" id="add_specialty" placeholder="e.g. Flat Roofs">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Phone</label>
-          <input class="form-input" id="add_phone" type="tel" placeholder="07xxx">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email</label>
-          <input class="form-input" id="add_email" type="email" placeholder="email@…">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Coverage Area</label>
-          <input class="form-input" id="add_area" placeholder="e.g. North London">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Status</label>
-          <select class="form-select" id="add_status">
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-            <option value="Pending">Pending</option>
-            <option value="New">New</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-section-title">Rates</div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Call-out Fee (£)</label>
-          <input class="form-input" id="add_callout" type="number" placeholder="0">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Hourly Rate (£)</label>
-          <input class="form-input" id="add_hourly" type="number" placeholder="0">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Day Rate (£)</label>
-          <input class="form-input" id="add_day" type="number" placeholder="0">
-        </div>
-        <div class="form-group">
-          <label class="form-label">VAT Registered</label>
-          <select class="form-select" id="add_vat">
-            <option value="">Unknown</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-section-title">Compliance</div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Insurance</label>
-          <select class="form-select" id="add_insurance">
-            <option value="">Unknown</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Insurance Expiry</label>
-          <input class="form-input" id="add_insExpiry" type="date">
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Certificates Held</label>
-        <input class="form-input" id="add_certs" placeholder="e.g. Gas Safe, NICEIC">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Rating (1–5)</label>
-          <select class="form-select" id="add_rating">
-            <option value="">—</option>
-            <option value="5">⭐⭐⭐⭐⭐ 5</option>
-            <option value="4">⭐⭐⭐⭐ 4</option>
-            <option value="3">⭐⭐⭐ 3</option>
-            <option value="2">⭐⭐ 2</option>
-            <option value="1">⭐ 1</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Reliability</label>
-          <select class="form-select" id="add_reliability">
-            <option value="">—</option>
-            <option value="Excellent">Excellent</option>
-            <option value="Good">Good</option>
-            <option value="Average">Average</option>
-            <option value="Poor">Poor</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Website</label>
-        <input class="form-input" id="add_website" placeholder="www.example.com">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Notes</label>
-        <textarea class="form-textarea" id="add_notes" placeholder="Internal notes…"></textarea>
-      </div>
-      <button class="save-btn" onclick="saveContractor()">💾 Save Contractor</button>
-    </div>
-
-    <div class="form-screen" id="addFormSupplier" style="display:none">
-      <div class="form-section-title">Supplier Info</div>
-      <div class="form-group">
-        <label class="form-label">Supplier Name *</label>
-        <input class="form-input" id="sadd_name" placeholder="e.g. Screwfix">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Category</label>
-          <select class="form-select" id="sadd_category"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Status</label>
-          <select class="form-select" id="sadd_status">
-            <option>Active</option><option>Inactive</option><option>Pending</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Contact Name</label>
-        <input class="form-input" id="sadd_contact" placeholder="Account manager name">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Phone</label>
-          <input class="form-input" id="sadd_phone" type="tel">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email</label>
-          <input class="form-input" id="sadd_email" type="email">
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Website</label>
-        <input class="form-input" id="sadd_website" placeholder="www.example.com">
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Price Level</label>
-          <select class="form-select" id="sadd_price">
-            <option value="">—</option>
-            <option>Budget</option><option>Mid-range</option><option>Premium</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Delivery Time</label>
-          <input class="form-input" id="sadd_delivery" placeholder="e.g. Next day">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">Min. Order</label>
-          <input class="form-input" id="sadd_minorder" placeholder="e.g. £50">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Payment Terms</label>
-          <input class="form-input" id="sadd_payment" placeholder="e.g. Net 30">
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Notes</label>
-        <textarea class="form-textarea" id="sadd_notes" placeholder="Notes…"></textarea>
-      </div>
-      <button class="save-btn" onclick="saveSupplier()">💾 Save Supplier</button>
-    </div>
-  </div>
-
-  <!-- SETTINGS -->
-  <div class="screen" id="screen-settings">
-    <div class="section-header"><div class="section-title">Settings & Setup</div></div>
-
-    <!-- Sheets Sync -->
-    <div class="settings-card">
-      <div class="settings-card-header">🔗 Google Sheets Sync</div>
-      <div class="settings-row">
-        <div>
-          <div class="settings-row-label">Auto-Sync</div>
-          <div class="settings-row-sub">Sync on open & on save</div>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="autoSyncToggle" onchange="saveConfig()">
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-      <div class="url-input-wrap">
-        <div class="form-label" style="margin-bottom:6px">Apps Script URL</div>
-        <input class="url-input" id="scriptUrl" placeholder="https://script.google.com/macros/s/…" oninput="saveConfig()">
-        <button class="test-btn" onclick="testConnection()">⚡ Test Connection</button>
-      </div>
-    </div>
-
-    <!-- Apps Script Setup -->
-    <div class="settings-card">
-      <div class="settings-card-header">📋 Apps Script Setup Guide</div>
-      <div class="setup-step">
-        <div class="step-num">1</div>
-        <div class="step-text">Open your Google Sheet → <strong>Extensions → Apps Script</strong></div>
-      </div>
-      <div class="setup-step">
-        <div class="step-num">2</div>
-        <div class="step-text"><strong>Delete</strong> the default code and paste the code below</div>
-      </div>
-      <div class="setup-step">
-        <div class="step-num">3</div>
-        <div class="step-text">Click <strong>▶ Run</strong> once to authorise Google permissions</div>
-      </div>
-      <div class="setup-step">
-        <div class="step-num">4</div>
-        <div class="step-text">Click <strong>Deploy → New deployment → Web app</strong>. Set "Who has access" to <strong>Anyone</strong></div>
-      </div>
-      <div class="setup-step">
-        <div class="step-num">5</div>
-        <div class="step-text">Copy the deployment URL and paste it above, then tap <strong>Test Connection</strong></div>
-      </div>
-      <div class="code-block" id="appsScriptCode"></div>
-      <button class="copy-code-btn" onclick="copyAppsScript()">📋 Copy Apps Script Code</button>
-    </div>
-
-    <!-- Trade Types -->
-    <div class="settings-card">
-      <div class="settings-card-header">🔧 Trade Types</div>
-      <div class="chips-wrap" id="chips_tradeTypes"></div>
-      <div class="chip-add-wrap">
-        <input class="chip-add-input" id="input_tradeTypes" placeholder="Add trade type…" onkeydown="if(event.key==='Enter')addListItem('tradeTypes')">
-        <button class="chip-add-btn" onclick="addListItem('tradeTypes')">+ Add</button>
-      </div>
-    </div>
-
-    <!-- Supply Categories -->
-    <div class="settings-card">
-      <div class="settings-card-header">📦 Supply Categories</div>
-      <div class="chips-wrap" id="chips_supplyCategories"></div>
-      <div class="chip-add-wrap">
-        <input class="chip-add-input" id="input_supplyCategories" placeholder="Add category…" onkeydown="if(event.key==='Enter')addListItem('supplyCategories')">
-        <button class="chip-add-btn" onclick="addListItem('supplyCategories')">+ Add</button>
-      </div>
-    </div>
-
-    <!-- Export & Reset -->
-    <div class="settings-card">
-      <div class="settings-card-header">📤 Data</div>
-      <div class="settings-row" onclick="exportCSV()" style="cursor:pointer">
-        <div>
-          <div class="settings-row-label">Export CSV</div>
-          <div class="settings-row-sub">Download all contractors & suppliers</div>
-        </div>
-        <span style="color:var(--blue)">↓</span>
-      </div>
-      <div class="settings-row" onclick="confirmReset()" style="cursor:pointer">
-        <div>
-          <div class="settings-row-label" style="color:var(--red)">Reset All Local Data</div>
-          <div class="settings-row-sub">Clears localStorage — cannot be undone</div>
-        </div>
-        <span style="color:var(--red)">✕</span>
-      </div>
-    </div>
-    <div style="height:20px"></div>
-  </div>
-
-</div><!-- /app -->
-
-<!-- BOTTOM NAV -->
-<div class="bottom-nav">
-  <div class="nav-item active" id="nav-dash" onclick="navigate('dash')">
-    <div class="nav-icon">🏠</div>
-    <div class="nav-label">Home</div>
-  </div>
-  <div class="nav-item" id="nav-contractors" onclick="navigate('contractors')">
-    <div class="nav-icon">👷</div>
-    <div class="nav-label">Trades</div>
-  </div>
-  <div class="nav-item" id="nav-suppliers" onclick="navigate('suppliers')">
-    <div class="nav-icon">📦</div>
-    <div class="nav-label">Suppliers</div>
-  </div>
-  <div class="nav-item add-btn" id="nav-add" onclick="navigate('add')">
-    <div class="nav-icon">➕</div>
-    <div class="nav-label">Add</div>
-  </div>
-  <div class="nav-item" id="nav-settings" onclick="navigate('settings')">
-    <div class="nav-icon">⚙️</div>
-    <div class="nav-label">Settings</div>
   </div>
 </div>
 
-<!-- DETAIL VIEW OVERLAY -->
-<div id="detailOverlay" style="display:none; position:fixed; inset:0; background:var(--bg); z-index:150; overflow-y:auto; padding-bottom:80px;">
-  <div class="detail-hero">
-    <button class="detail-back" onclick="closeDetail()">← Back</button>
-    <div style="display:flex; align-items:flex-start; gap:14px;">
-      <div id="detailAvatar" class="avatar" style="width:56px;height:56px;font-size:22px;border-radius:14px;"></div>
-      <div>
-        <div class="detail-name" id="detailName"></div>
-        <div class="detail-trade" id="detailTrade"></div>
-        <div id="detailBadgeWrap"></div>
-      </div>
-    </div>
-    <div class="detail-actions" id="detailActions" style="margin-top:14px;"></div>
-  </div>
+<!-- DETAIL OVERLAY -->
+<div class="overlay" id="detailOverlay">
+  <div class="detail-hero" id="detailHero"></div>
   <div class="detail-fields" id="detailFields"></div>
-  <div style="padding:0 12px">
-    <div class="section-title" style="margin-bottom:10px;">Activity Log</div>
-    <div class="settings-card">
-      <div id="detailLog"></div>
-    </div>
-    <button class="delete-btn" id="detailDeleteBtn" onclick="deleteCurrentRecord()">🗑 Delete Record</button>
+</div>
+
+<!-- ADD/EDIT OVERLAY -->
+<div class="overlay" id="addOverlay">
+  <div class="overlay-topbar">
+    <button class="back-btn" onclick="closeAddForm()">← Cancel</button>
+    <div id="addOverlayTitle" style="font-family:var(--heading);font-size:18px;font-weight:800;letter-spacing:1px">Add New</div>
+    <div style="width:60px"></div>
   </div>
+  <div id="addFormContent"></div>
 </div>
 
 <!-- MODAL -->
-<div class="modal-overlay" id="modal">
+<div class="modal-bg" id="modal">
   <div class="modal">
-    <div class="modal-title" id="modalTitle">Confirm</div>
-    <div id="modalBody" style="font-size:14px;color:var(--muted);line-height:1.5;"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
     <div class="modal-btns" id="modalBtns"></div>
   </div>
 </div>
@@ -1098,765 +255,614 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 <div id="toast"></div>
 
 <script>
-// ===================== DATA =====================
-const KEYS = { contractors: 'tb_contractors_v1', suppliers: 'tb_suppliers_v1', config: 'tb_cfg_v1', lists: 'tb_lists_v1' };
+// ═══════════════════════════════════════════════════
+// DATA LAYER — localStorage
+// ═══════════════════════════════════════════════════
+const KEYS = { c:'tb_contractors_v2', s:'tb_suppliers_v2', tr:'tb_trades_v2', ca:'tb_cats_v2' };
 
-function loadData(key) { try { return JSON.parse(localStorage.getItem(KEYS[key])) || [] } catch(e) { return [] } }
-function loadObj(key)  { try { return JSON.parse(localStorage.getItem(KEYS[key])) || {} } catch(e) { return {} } }
-function saveData(key, val) { localStorage.setItem(KEYS[key], JSON.stringify(val)); }
+function load(k){ try{ return JSON.parse(localStorage.getItem(KEYS[k]))||null }catch{return null} }
+function save(k,v){ localStorage.setItem(KEYS[k], JSON.stringify(v)) }
 
-let contractors = loadData('contractors');
-let suppliers   = loadData('suppliers');
-let config      = loadObj('config');
-let lists       = loadObj('lists');
+const DEFAULT_TRADES = ['Roofer','Plumber','Electrician','Carpenter','Painter','Tiler','Plasterer','Bricklayer','Handyman','Multitrader','Gas Engineer','Rubbish','Steal','Wallpaper','Worktop','Other'];
+const DEFAULT_CATS   = ['Bathroom','Kitchen','Timber','Tools','Fixings','Insulation','Roofing','Electricals','Plumbing','Flooring','Landscaping','Other'];
 
-// Defaults
-if (!lists.tradeTypes)      lists.tradeTypes      = ['Roofer','Plumber','Electrician','Carpenter','Painter','Tiler','Plasterer','Bricklayer','Handyman','Multitrader','Gas Engineer','Other'];
-if (!lists.supplyCategories) lists.supplyCategories = ['Bathroom','Kitchen','Timber','Tools','Fixings','Insulation','Roofing','Electricals','Plumbing','Flooring','Landscaping','Other'];
-saveData('lists', lists);
-
-// ===================== SEED DATA =====================
-function seedIfEmpty() {
-  if (contractors.length === 0) {
-    const seed = [
-      { id: genId(), type:'contractor', name:'Jose', trade:'Multitrader', specialty:'Painter', phone:'', email:'', website:'', area:'', callout:'', hourly:'', day:'', vat:'', rating:'', reliability:'', responseTime:'', notes:'', insurance:'', insExpiry:'', certs:'', status:'Active', added: today(), updated: Date.now(), log: [{ts: fmtTs(), note:'Record imported'}] },
-      { id: genId(), type:'contractor', name:'Roofing Trader', trade:'Roofer', specialty:'Roof', phone:'447882149462', email:'Roofingservices.az@yahoo.com', website:'', area:'', callout:'', hourly:'', day:'', vat:'', rating:'', reliability:'', responseTime:'', notes:'', insurance:'', insExpiry:'', certs:'', status:'Active', added: today(), updated: Date.now(), log: [{ts: fmtTs(), note:'Record imported'}] },
-      { id: genId(), type:'contractor', name:'Tavares', trade:'Handyman', specialty:'Handyman', phone:'447355897766', email:'', website:'', area:'', callout:'', hourly:'', day:'', vat:'', rating:'', reliability:'', responseTime:'', notes:'', insurance:'', insExpiry:'', certs:'', status:'Active', added: today(), updated: Date.now(), log: [{ts: fmtTs(), note:'Record imported'}] },
-      { id: genId(), type:'contractor', name:'JBS Roofing Services LTD', trade:'Roofer', specialty:'Roof', phone:'447577851662', email:'', website:'', area:'', callout:'', hourly:'', day:'', vat:'', rating:'', reliability:'', responseTime:'', notes:'', insurance:'', insExpiry:'', certs:'', status:'Active', added: today(), updated: Date.now(), log: [{ts: fmtTs(), note:'Record imported'}] },
-      { id: genId(), type:'contractor', name:'Roofing Cleaning', trade:'Roofer', specialty:'Cleaning', phone:'7920211460', email:'hello@bamapa.co.uk', website:'www.bamapa.co.uk', area:'North London', callout:'', hourly:'', day:'', vat:'', rating:'5', reliability:'', responseTime:'', notes:'', insurance:'', insExpiry:'', certs:'', status:'Active', added: today(), updated: Date.now(), log: [{ts: fmtTs(), note:'Record imported'}] },
-      { id: genId(), type:'contractor', name:'Easy Plumber', trade:'Plumber', specialty:'Plumbing', phone:'769294708', email:'', website:'', area:'', callout:'', hourly:'', day:'', vat:'', rating:'', reliability:'', responseTime:'', notes:'', insurance:'', insExpiry:'', certs:'', status:'Active', added: today(), updated: Date.now(), log: [{ts: fmtTs(), note:'Record imported'}] },
-      { id: genId(), type:'contractor', name:'Joao Plumber', trade:'Plumber', specialty:'Plumbing & Gas', phone:'7412639614', email:'worksjmt@Gmail.com', website:'', area:'', callout:'', hourly:'', day:'', vat:'', rating:'', reliability:'', responseTime:'', notes:'', insurance:'', insExpiry:'', certs:'', status:'Active', added: today(), updated: Date.now(), log: [{ts: fmtTs(), note:'Record imported'}] },
-    ];
-    contractors = seed;
-    saveData('contractors', contractors);
-  }
-  if (suppliers.length === 0) {
-    suppliers = [{ id: genId(), type:'supplier', name:'Argos', category:'Bathroom', contact:'', phone:'', email:'', website:'', price:'', delivery:'', minorder:'', payment:'', status:'Active', notes:'', added: today(), updated: Date.now(), log:[{ts:fmtTs(), note:'Record imported'}] }];
-    saveData('suppliers', suppliers);
-  }
-}
-seedIfEmpty();
-
-// ===================== HELPERS =====================
-function genId() { return `tb_${Date.now()}_${Math.random().toString(36).slice(2,5)}`; }
-function today() { return new Date().toISOString().split('T')[0]; }
-function fmtTs() { return new Date().toLocaleString('en-GB'); }
-
-function getInitials(name) {
-  if (!name) return '?';
-  const words = name.trim().split(' ');
-  return words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : name.slice(0,2).toUpperCase();
-}
-
-function statusBadge(status) {
-  const map = { Active:'badge-active', Inactive:'badge-inactive', Pending:'badge-pending', New:'badge-new' };
-  const cls = map[status] || 'badge-inactive';
-  return `<span class="status-badge ${cls}">${status||'—'}</span>`;
-}
-
-function stars(r) {
-  if (!r) return '';
-  const n = parseInt(r); let s = '';
-  for(let i=0;i<5;i++) s += i < n ? '★' : '☆';
-  return `<span class="stars">${s}</span>`;
-}
-
-function fmtPhone(p) {
-  if (!p) return '';
-  let s = String(p).replace(/\D/g,'');
-  if (s.startsWith('447')) s = '0' + s.slice(2);
-  if (s.startsWith('44'))  s = '0' + s.slice(2);
+function genId(){ return `tb_${Date.now()}_${Math.random().toString(36).slice(2,5)}` }
+function today(){ return new Date().toISOString().split('T')[0] }
+function fmtTs(){ return new Date().toLocaleString('en-GB') }
+function initials(n='?'){ const w=n.trim().split(' '); return (w.length>=2?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase() }
+function fmtPhone(p){
+  if(!p) return '';
+  let s=String(p).replace(/\D/g,'');
+  if(s.startsWith('447')) s='0'+s.slice(2);
+  else if(s.startsWith('44')) s='0'+s.slice(2);
   return s;
 }
-
-function insStatus(expiry) {
-  if (!expiry) return null;
-  const exp = new Date(expiry); const now = new Date();
-  const days = Math.floor((exp - now) / 86400000);
-  if (days < 0) return { type:'expired', days: Math.abs(days) };
-  if (days <= 30) return { type:'expiring', days };
+function insStatus(exp){
+  if(!exp) return null;
+  const d=Math.floor((new Date(exp)-new Date())/86400000);
+  if(d<0) return {type:'expired',days:Math.abs(d)};
+  if(d<=30) return {type:'expiring',days:d};
   return null;
 }
-
-function toast(msg, type='info', dur=2500) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.className = `show ${type}`;
-  setTimeout(() => t.className = '', dur);
+function stars(r){
+  if(!r) return '';
+  const n=parseInt(r);
+  return '<span style="color:#d29922;font-size:11px">'+Array.from({length:5},(_,i)=>i<n?'★':'☆').join('')+'</span>';
+}
+function badgeCls(status){
+  const m={Active:'badge-active',Inactive:'badge-inactive',Pending:'badge-pending',New:'badge-new'};
+  return m[status]||'badge-inactive';
 }
 
-// ===================== NAVIGATION =====================
-let currentScreen = 'dash';
-function navigate(screen) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById(`screen-${screen}`).classList.add('active');
-  document.getElementById(`nav-${screen}`).classList.add('active');
-  currentScreen = screen;
-  if (screen === 'dash') renderDash();
-  if (screen === 'contractors') renderContractors();
-  if (screen === 'suppliers') renderSuppliers();
-  if (screen === 'settings') renderSettings();
-  if (screen === 'add') { resetAddForm(); }
-  closeDetail();
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let contractors = load('c') || [];
+let suppliers   = load('s') || [];
+let trades      = load('tr') || DEFAULT_TRADES;
+let cats        = load('ca') || DEFAULT_CATS;
+
+let currentTab   = 'dash';
+let cSearch      = '';
+let sSearch      = '';
+let cTradeFilt   = 'all';
+let sCatFilt     = 'all';
+let detailRecord = null;
+let detailType   = null;
+let editRecord   = null;
+let editType     = null;
+let addFormType  = 'contractor';
+
+// Seed data if empty
+if(contractors.length===0){
+  contractors=[
+    {id:genId(),name:'Jose',trade:'Multitrader',specialty:'Painter',phone:'',email:'',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'Roofing Trader',trade:'Roofer',specialty:'Roof',phone:'447882149462',email:'Roofingservices.az@yahoo.com',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'Tavares',trade:'Handyman',specialty:'Handyman',phone:'447355897766',email:'',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'JBS Roofing Services LTD',trade:'Roofer',specialty:'Roof',phone:'447577851662',email:'',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'Roofing Cleaning',trade:'Roofer',specialty:'Cleaning',phone:'7920211460',email:'hello@bamapa.co.uk',website:'www.bamapa.co.uk',area:'North London',callout:'',hourly:'',day:'',vat:'',rating:'5',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'Easy Plumber',trade:'Plumber',specialty:'Plumbing',phone:'769294708',email:'',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'Joao Plumber',trade:'Plumber',specialty:'Plumbing & Gas',phone:'7412639614',email:'worksjmt@Gmail.com',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'Arnobio Handyman',trade:'Multitrader',specialty:'',phone:'+447729859302',email:'',website:'',area:'All',callout:'',hourly:'',day:'150',vat:'',rating:'',reliability:'',notes:'Brasileiro que conheci',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+    {id:genId(),name:'Cleriosan Sousa Costa',trade:'Roofer',specialty:'',phone:'7450485740',email:'info@cleriosandevelopments.com',website:'',area:'North',callout:'',hourly:'',day:'200',vat:'',rating:'5',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+    {id:genId(),name:'Mihai Builder',trade:'Multitrader',specialty:'Builder',phone:'+44 7525 826417',email:'',website:'',area:'London',callout:'',hourly:'',day:'',vat:'',rating:'5',reliability:'Good',notes:'Romenian that did the work for my neighbour.',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+    {id:genId(),name:'Rubbish Guy',trade:'Rubbish',specialty:'',phone:'07438499924',email:'',website:'',area:'London',callout:'',hourly:'',day:'',vat:'',rating:'5',reliability:'Excellent',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+    {id:genId(),name:'Jay Steal',trade:'Steal',specialty:'',phone:'07859077721',email:'',website:'',area:'North London',callout:'',hourly:'',day:'',vat:'',rating:'4',reliability:'Good',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+    {id:genId(),name:'Precision Electrical',trade:'Electrician',specialty:'',phone:'02034429797',email:'info@precision-electrical.co.uk',website:'Www.precision-electrical.co.uk',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+    {id:genId(),name:'Constantin',trade:'Wallpaper',specialty:'',phone:'+44 7446 075195',email:'',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+    {id:genId(),name:'Dam worktop',trade:'Worktop',specialty:'',phone:'+44 7786 667947',email:'',website:'',area:'',callout:'',hourly:'',day:'',vat:'',rating:'',reliability:'',notes:'',insurance:'',insExpiry:'',certs:'',status:'Active',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+  ];
+  save('c', contractors);
+}
+if(suppliers.length===0){
+  suppliers=[
+    {id:genId(),name:'Argos',category:'Bathroom',contact:'',phone:'',email:'',website:'',price:'',delivery:'',minorder:'',payment:'',status:'Active',notes:'',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from spreadsheet'}]},
+    {id:genId(),name:'Rubbish Guy',category:'Other',contact:'',phone:'07438499924',email:'',website:'',price:'',delivery:'',minorder:'',payment:'',status:'Active',notes:'',added:today(),updated:Date.now(),log:[{ts:fmtTs(),note:'Imported from CSV export'}]},
+  ];
+  save('s', suppliers);
 }
 
-// ===================== DASHBOARD =====================
-function renderDash() {
-  const hr = new Date().getHours();
-  const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
-  document.getElementById('dashGreeting').textContent = greet;
-  document.getElementById('statTotal').textContent = contractors.length;
-  document.getElementById('statSuppliers').textContent = suppliers.length;
-  document.getElementById('statActive').textContent = contractors.filter(c => c.status === 'Active').length;
-
-  // Insurance alerts
-  const insAlerts = contractors.filter(c => insStatus(c.insExpiry));
-  document.getElementById('statInsurance').textContent = insAlerts.length;
-
-  // Alerts
-  const alertsEl = document.getElementById('alertsContainer');
-  let alerts = '';
-
-  const expired = contractors.filter(c => { const s = insStatus(c.insExpiry); return s && s.type==='expired'; });
-  const expiring = contractors.filter(c => { const s = insStatus(c.insExpiry); return s && s.type==='expiring'; });
-  const noPhone = contractors.filter(c => !c.phone);
-  const inactive = contractors.filter(c => c.status === 'Inactive');
-
-  if (expired.length) alerts += `<div class="alert-card red"><div class="alert-icon">🚨</div><div class="alert-text"><div class="alert-title">Insurance Expired</div><div class="alert-desc">${expired.map(c=>c.name).join(', ')}</div></div><div class="alert-count">${expired.length}</div></div>`;
-  if (expiring.length) alerts += `<div class="alert-card orange"><div class="alert-icon">⚠️</div><div class="alert-text"><div class="alert-title">Insurance Expiring Soon</div><div class="alert-desc">Within 30 days</div></div><div class="alert-count">${expiring.length}</div></div>`;
-  if (noPhone.length) alerts += `<div class="alert-card amber"><div class="alert-icon">📵</div><div class="alert-text"><div class="alert-title">Missing Phone Number</div><div class="alert-desc">${noPhone.map(c=>c.name).join(', ')}</div></div><div class="alert-count">${noPhone.length}</div></div>`;
-  if (inactive.length) alerts += `<div class="alert-card blue"><div class="alert-icon">💤</div><div class="alert-text"><div class="alert-title">Inactive Contractors</div><div class="alert-desc">${inactive.map(c=>c.name).join(', ')}</div></div><div class="alert-count">${inactive.length}</div></div>`;
-  if (!alerts) alerts = `<div class="no-results" style="padding:20px">✅ All clear — no alerts right now</div>`;
-  alertsEl.innerHTML = alerts;
-
-  // Recent
-  const recent = [...contractors].sort((a,b) => b.updated - a.updated).slice(0,3);
-  document.getElementById('recentContractors').innerHTML = recent.length ? recent.map(c => contractorCardHTML(c)).join('') : '';
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+let _toastTimer;
+function toast(msg, type='info', dur=2600){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className=`show ${type}`;
+  clearTimeout(_toastTimer);
+  _toastTimer=setTimeout(()=>t.className='', dur);
 }
 
-// ===================== CONTRACTORS =====================
-let activeTradeFilter = 'all';
-function setTradeFilter(el) {
-  document.querySelectorAll('#tradeFilters .filter-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  activeTradeFilter = el.dataset.trade;
-  renderContractors();
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function goTo(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('screen-'+tab).classList.add('active');
+  const ni=document.getElementById('nav-'+tab);
+  if(ni) ni.classList.add('active');
+  currentTab=tab;
+  render();
 }
 
-function renderContractors() {
-  const search = (document.getElementById('contractorSearch').value || '').toLowerCase();
-  let filtered = contractors.filter(c => {
-    const q = search;
-    if (q && !`${c.name} ${c.trade} ${c.specialty} ${c.area} ${c.phone}`.toLowerCase().includes(q)) return false;
-    if (activeTradeFilter !== 'all' && c.trade !== activeTradeFilter) return false;
+// ═══════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════
+function render(){
+  updateMeta();
+  if(currentTab==='dash')         renderDash();
+  if(currentTab==='contractors')  renderContractors();
+  if(currentTab==='suppliers')    renderSuppliers();
+  if(currentTab==='settings')     renderSettings();
+}
+
+function updateMeta(){
+  document.getElementById('topMeta').textContent = contractors.length+' trades · '+suppliers.length+' suppliers';
+}
+
+// ── DASHBOARD ──
+function renderDash(){
+  const el=document.getElementById('screen-dash');
+  const expired  = contractors.filter(c=>{const i=insStatus(c.insExpiry);return i&&i.type==='expired'});
+  const expiring = contractors.filter(c=>{const i=insStatus(c.insExpiry);return i&&i.type==='expiring'});
+  const noPhone  = contractors.filter(c=>!c.phone);
+  const inactive = contractors.filter(c=>c.status==='Inactive');
+  const active   = contractors.filter(c=>c.status==='Active');
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  let html=`
+  <div style="background:linear-gradient(135deg,var(--card) 0%,#0d1520 100%);padding:16px 16px 14px;border-bottom:1px solid var(--border);margin-bottom:6px">
+    <div style="font-family:var(--heading);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">${days[new Date().getDay()]}</div>
+    <div style="font-family:var(--heading);font-size:26px;font-weight:800">Site <span style="color:var(--blue)">Overview</span></div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card" style="border-top-color:var(--blue)"><div class="stat-num" style="color:var(--blue)">${contractors.length}</div><div class="stat-lbl">Contractors</div></div>
+    <div class="stat-card" style="border-top-color:var(--orange)"><div class="stat-num" style="color:var(--orange)">${suppliers.length}</div><div class="stat-lbl">Suppliers</div></div>
+    <div class="stat-card" style="border-top-color:var(--green)"><div class="stat-num" style="color:var(--green)">${active.length}</div><div class="stat-lbl">Active Trades</div></div>
+    <div class="stat-card" style="border-top-color:var(--red)"><div class="stat-num" style="color:var(--red)">${expired.length+expiring.length}</div><div class="stat-lbl">Insurance Alerts</div></div>
+  </div>
+  <div class="sec-hdr"><div class="sec-ttl">Alerts</div></div>`;
+
+  if(expired.length)  html+=`<div class="alert-card" style="background:rgba(248,81,73,.08);border-color:rgba(248,81,73,.25)" onclick="goTo('contractors')"><span style="font-size:18px">🚨</span><div style="flex:1"><div class="alert-ttl" style="color:var(--red)">Insurance Expired</div><div class="alert-sub">${expired.map(c=>c.name).join(', ')}</div></div><div class="alert-num" style="color:var(--red)">${expired.length}</div></div>`;
+  if(expiring.length) html+=`<div class="alert-card" style="background:rgba(240,136,62,.08);border-color:rgba(240,136,62,.25)" onclick="goTo('contractors')"><span style="font-size:18px">⚠️</span><div style="flex:1"><div class="alert-ttl" style="color:var(--orange)">Insurance Expiring Soon</div><div class="alert-sub">Within 30 days</div></div><div class="alert-num" style="color:var(--orange)">${expiring.length}</div></div>`;
+  if(noPhone.length)  html+=`<div class="alert-card" style="background:rgba(210,153,34,.08);border-color:rgba(210,153,34,.25)" onclick="goTo('contractors')"><span style="font-size:18px">📵</span><div style="flex:1"><div class="alert-ttl" style="color:var(--amber)">Missing Phone</div><div class="alert-sub">${noPhone.map(c=>c.name).join(', ')}</div></div><div class="alert-num" style="color:var(--amber)">${noPhone.length}</div></div>`;
+  if(inactive.length) html+=`<div class="alert-card" style="background:rgba(74,144,217,.08);border-color:rgba(74,144,217,.25)" onclick="goTo('contractors')"><span style="font-size:18px">💤</span><div style="flex:1"><div class="alert-ttl" style="color:var(--blue)">Inactive Contractors</div><div class="alert-sub">${inactive.map(c=>c.name).join(', ')}</div></div><div class="alert-num" style="color:var(--blue)">${inactive.length}</div></div>`;
+  if(!expired.length&&!expiring.length&&!noPhone.length&&!inactive.length) html+=`<div style="text-align:center;padding:20px;color:var(--muted);font-size:13px">✅ All clear — no alerts</div>`;
+
+  html+=`<div class="sec-hdr"><div class="sec-ttl">Recent Contractors</div></div>`;
+  [...contractors].sort((a,b)=>b.updated-a.updated).slice(0,3).forEach(c=>{ html+=contractorCardHTML(c); });
+  el.innerHTML=html;
+}
+
+// ── CONTRACTORS ──
+function renderContractors(){
+  const el=document.getElementById('screen-contractors');
+  const tradeTabs=['all',...new Set(contractors.map(c=>c.trade).filter(Boolean))];
+  const filtered=contractors.filter(c=>{
+    const q=cSearch.toLowerCase();
+    if(q&&!`${c.name} ${c.trade} ${c.specialty} ${c.area} ${c.phone}`.toLowerCase().includes(q)) return false;
+    if(cTradeFilt!=='all'&&c.trade!==cTradeFilt) return false;
     return true;
   });
 
-  // Build trade filter tabs
-  const trades = ['all', ...new Set(contractors.map(c => c.trade).filter(Boolean))];
-  const filtersEl = document.getElementById('tradeFilters');
-  filtersEl.innerHTML = trades.map(t =>
-    `<div class="filter-tab ${t === activeTradeFilter ? 'active' : ''}" data-trade="${t}" onclick="setTradeFilter(this)">${t === 'all' ? 'All' : t}</div>`
-  ).join('');
+  let html=`
+  <div class="search-wrap"><span class="search-icon">🔍</span><input value="${escHtml(cSearch)}" oninput="cSearch=this.value;renderContractors()" placeholder="Search name, trade, area…"></div>
+  <div class="filter-row">${tradeTabs.map(t=>`<div class="ftab${cTradeFilt===t?' active':''}" onclick="cTradeFilt='${t}';renderContractors()">${t==='all'?'All':t}</div>`).join('')}</div>`;
 
-  const el = document.getElementById('contractorsList');
-  if (!filtered.length) { el.innerHTML = `<div class="empty-state"><div class="empty-icon">👷</div><div class="empty-title">No Contractors Found</div><div class="empty-sub">Tap + to add your first contractor</div></div>`; return; }
-  el.innerHTML = filtered.map(c => contractorCardHTML(c)).join('');
+  if(!filtered.length) html+=`<div class="empty"><div class="empty-icon">👷</div><div class="empty-title">No Contractors Found</div><div class="empty-sub">Tap + to add one</div></div>`;
+  else filtered.forEach(c=>{ html+=contractorCardHTML(c); });
+  el.innerHTML=html;
 }
 
-function contractorCardHTML(c) {
-  const phone = fmtPhone(c.phone);
-  const callBtn = phone ? `<a class="action-btn call" href="tel:${phone}">📞 Call</a>` : `<span class="action-btn" style="opacity:0.3;cursor:default">📞 No Phone</span>`;
-  const waBtn = phone ? `<a class="action-btn whatsapp" href="https://wa.me/${phone.replace(/\s/g,'')}">💬 WhatsApp</a>` : `<span class="action-btn" style="opacity:0.3;cursor:default">💬 WhatsApp</span>`;
+// ── SUPPLIERS ──
+function renderSuppliers(){
+  const el=document.getElementById('screen-suppliers');
+  const catTabs=['all',...new Set(suppliers.map(s=>s.category).filter(Boolean))];
+  const filtered=suppliers.filter(s=>{
+    const q=sSearch.toLowerCase();
+    if(q&&!`${s.name} ${s.category} ${s.contact}`.toLowerCase().includes(q)) return false;
+    if(sCatFilt!=='all'&&s.category!==sCatFilt) return false;
+    return true;
+  });
+  const icons={Bathroom:'🚿',Kitchen:'🍳',Timber:'🪵',Tools:'🔧',Fixings:'🔩',Insulation:'🧱',Roofing:'🏚',Electricals:'⚡',Plumbing:'🔧',Flooring:'🪵',Landscaping:'🌿',Other:'📦'};
 
-  const ins = insStatus(c.insExpiry);
-  let insStrip = '';
-  if (ins && ins.type === 'expired') insStrip = `<div class="alert-strip expired">🚨 Insurance expired ${ins.days}d ago</div>`;
-  else if (ins && ins.type === 'expiring') insStrip = `<div class="alert-strip expiring">⚠️ Insurance expires in ${ins.days}d</div>`;
+  let html=`
+  <div class="search-wrap"><span class="search-icon">🔍</span><input value="${escHtml(sSearch)}" oninput="sSearch=this.value;renderSuppliers()" placeholder="Search supplier, category…"></div>
+  <div class="filter-row">${catTabs.map(c=>`<div class="ftab${sCatFilt===c?' active':''}" onclick="sCatFilt='${c}';renderSuppliers()">${c==='all'?'All':c}</div>`).join('')}</div>`;
 
-  const rateChips = [];
-  if (c.hourly) rateChips.push(`<div class="meta-chip">£<span class="chip-label">${c.hourly}</span>/hr</div>`);
-  if (c.day)    rateChips.push(`<div class="meta-chip">£<span class="chip-label">${c.day}</span>/day</div>`);
-  if (c.area)   rateChips.push(`<div class="meta-chip">📍<span class="chip-label">${c.area}</span></div>`);
-  if (c.rating) rateChips.push(`<div class="meta-chip">${stars(c.rating)}</div>`);
-
-  return `
-  <div class="card contractor-card" onclick="openDetail('contractor','${c.id}')">
-    <div class="contractor-card-top">
-      <div class="avatar">${getInitials(c.name)}</div>
-      <div class="contractor-info">
-        <div class="contractor-name">${c.name}</div>
-        <div class="contractor-trade">${c.trade||'—'}${c.specialty ? ` · ${c.specialty}` : ''}</div>
+  if(!filtered.length) html+=`<div class="empty"><div class="empty-icon">📦</div><div class="empty-title">No Suppliers Found</div><div class="empty-sub">Tap + to add one</div></div>`;
+  else filtered.forEach(s=>{
+    html+=`<div class="card" style="cursor:pointer" onclick="openDetail('supplier','${s.id}')">
+      <div style="padding:14px;display:flex;gap:12px;align-items:center">
+        <div class="s-avatar">${icons[s.category]||'📦'}</div>
+        <div style="flex:1">
+          <div style="font-family:var(--heading);font-size:17px;font-weight:700">${escHtml(s.name)}</div>
+          <div style="font-size:12px;color:var(--orange);font-weight:600">${escHtml(s.category)||'—'}</div>
+          <div style="font-size:11px;color:var(--muted)">${[s.contact,s.price,s.delivery].filter(Boolean).map(escHtml).join(' · ')||'Tap to view details'}</div>
+        </div>
+        <span class="badge ${badgeCls(s.status||'Active')}">${escHtml(s.status||'Active')}</span>
       </div>
-      ${statusBadge(c.status||'Active')}
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+// ── SETTINGS ──
+function renderSettings(){
+  const el=document.getElementById('screen-settings');
+  el.innerHTML=`
+  <div class="sec-hdr"><div class="sec-ttl">Settings</div></div>
+  <div class="set-card">
+    <div class="set-hdr">🔧 Trade Types</div>
+    <div class="chips-wrap" id="chips-trades">${trades.map((t,i)=>`<div class="chip-tag">${escHtml(t)}<span class="chip-x" onclick="removeListItem('trades',${i})">×</span></div>`).join('')}</div>
+    <div class="chip-add"><input class="chip-input" id="inp-trades" placeholder="Add trade type…" onkeydown="if(event.key==='Enter')addListItem('trades')"><button class="chip-btn" onclick="addListItem('trades')">+ Add</button></div>
+  </div>
+  <div class="set-card">
+    <div class="set-hdr">📦 Supply Categories</div>
+    <div class="chips-wrap" id="chips-cats">${cats.map((c,i)=>`<div class="chip-tag">${escHtml(c)}<span class="chip-x" onclick="removeListItem('cats',${i})">×</span></div>`).join('')}</div>
+    <div class="chip-add"><input class="chip-input" id="inp-cats" placeholder="Add category…" onkeydown="if(event.key==='Enter')addListItem('cats')"><button class="chip-btn" onclick="addListItem('cats')">+ Add</button></div>
+  </div>
+  <div class="set-card">
+    <div class="set-hdr">📤 Data</div>
+    <div class="set-row" onclick="exportCSV()">
+      <div><div style="font-size:14px">Export CSV</div><div style="font-size:11px;color:var(--muted)">Download all contractors & suppliers</div></div>
+      <span style="color:var(--blue)">↓</span>
     </div>
-    ${rateChips.length ? `<div class="contractor-card-meta">${rateChips.join('')}</div>` : ''}
+    <div class="set-row" onclick="confirmReset()">
+      <div><div style="font-size:14px;color:var(--red)">Reset All Data</div><div style="font-size:11px;color:var(--muted)">Clears all local data — cannot be undone</div></div>
+      <span style="color:var(--red)">✕</span>
+    </div>
+    <div style="padding:10px 16px 14px;font-size:11px;color:var(--muted)">
+      ${contractors.length} contractors · ${suppliers.length} suppliers stored locally in your browser.
+    </div>
+  </div>
+  <div style="height:20px"></div>`;
+}
+
+// ═══════════════════════════════════════════════════
+// CARD HTML
+// ═══════════════════════════════════════════════════
+function contractorCardHTML(c){
+  const phone=fmtPhone(c.phone);
+  const ins=insStatus(c.insExpiry);
+  const callBtn=phone?`<a class="act-btn act-call" href="tel:${phone}" onclick="event.stopPropagation()">📞 Call</a>`:`<span class="act-btn act-dim">📞 No Phone</span>`;
+  const waBtn=phone?`<a class="act-btn act-wa" href="https://wa.me/${phone.replace(/\s/g,'')}" onclick="event.stopPropagation()">💬 WhatsApp</a>`:`<span class="act-btn act-dim">💬 WhatsApp</span>`;
+  let chips='';
+  if(c.hourly) chips+=`<div class="chip">£<b>${escHtml(c.hourly)}</b>/hr</div>`;
+  if(c.day)    chips+=`<div class="chip">£<b>${escHtml(c.day)}</b>/day</div>`;
+  if(c.area)   chips+=`<div class="chip">📍<b style="margin-left:2px">${escHtml(c.area)}</b></div>`;
+  if(c.rating) chips+=`<div class="chip">${stars(c.rating)}</div>`;
+  let insStrip='';
+  if(ins&&ins.type==='expired') insStrip=`<div class="ins-strip ins-exp">🚨 Insurance expired ${ins.days}d ago</div>`;
+  else if(ins&&ins.type==='expiring') insStrip=`<div class="ins-strip ins-soon">⚠️ Insurance expires in ${ins.days}d</div>`;
+  return `<div class="card" style="cursor:pointer" onclick="openDetail('contractor','${c.id}')">
+    <div class="c-card-top">
+      <div class="avatar">${initials(c.name)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="c-name">${escHtml(c.name)}</div>
+        <div class="c-trade">${escHtml(c.trade||'—')}${c.specialty?` · ${escHtml(c.specialty)}`:''}</div>
+      </div>
+      <span class="badge ${badgeCls(c.status||'Active')}">${escHtml(c.status||'Active')}</span>
+    </div>
+    ${chips?`<div class="c-meta">${chips}</div>`:''}
     ${insStrip}
-    <div class="contractor-card-actions" onclick="event.stopPropagation()">
-      ${callBtn}
-      ${waBtn}
-    </div>
+    <div class="c-actions">${callBtn}<div style="width:1px;background:var(--border)"></div>${waBtn}</div>
   </div>`;
 }
 
-// ===================== SUPPLIERS =====================
-let activeCatFilter = 'all';
-function setCatFilter(el) {
-  document.querySelectorAll('#catFilters .filter-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  activeCatFilter = el.dataset.cat;
-  renderSuppliers();
-}
+// ═══════════════════════════════════════════════════
+// DETAIL VIEW
+// ═══════════════════════════════════════════════════
+function openDetail(type, id){
+  const rec=type==='contractor'?contractors.find(c=>c.id===id):suppliers.find(s=>s.id===id);
+  if(!rec) return;
+  detailRecord=rec; detailType=type;
 
-function renderSuppliers() {
-  const search = (document.getElementById('supplierSearch').value || '').toLowerCase();
-  let filtered = suppliers.filter(s => {
-    if (search && !`${s.name} ${s.category} ${s.contact}`.toLowerCase().includes(search)) return false;
-    if (activeCatFilter !== 'all' && s.category !== activeCatFilter) return false;
-    return true;
-  });
+  const phone=fmtPhone(rec.phone);
+  let acts='';
+  if(phone) acts+=`<a class="d-btn btn-call" href="tel:${phone}">📞 Call</a>`;
+  if(phone) acts+=`<a class="d-btn btn-wa" href="https://wa.me/${phone.replace(/\s/g,'')}">💬 WhatsApp</a>`;
+  if(rec.email) acts+=`<a class="d-btn btn-email" href="mailto:${rec.email}">✉️ Email</a>`;
+  acts+=`<button class="d-btn btn-edit" onclick="openEditFromDetail()">✏️ Edit</button>`;
 
-  const cats = ['all', ...new Set(suppliers.map(s => s.category).filter(Boolean))];
-  document.getElementById('catFilters').innerHTML = cats.map(c =>
-    `<div class="filter-tab ${c === activeCatFilter ? 'active' : ''}" data-cat="${c}" onclick="setCatFilter(this)">${c === 'all' ? 'All' : c}</div>`
-  ).join('');
+  const ins=type==='contractor'?insStatus(rec.insExpiry):null;
+  let insAlert='';
+  if(ins&&ins.type==='expired') insAlert=`<div style="margin-top:10px;font-size:11px;font-weight:600;padding:6px 12px;background:rgba(248,81,73,.1);color:var(--red);border-radius:8px;border:1px solid rgba(248,81,73,.2)">🚨 Insurance expired ${ins.days} days ago</div>`;
+  else if(ins&&ins.type==='expiring') insAlert=`<div style="margin-top:10px;font-size:11px;font-weight:600;padding:6px 12px;background:rgba(240,136,62,.1);color:var(--orange);border-radius:8px;border:1px solid rgba(240,136,62,.2)">⚠️ Insurance expires in ${ins.days} days</div>`;
 
-  const el = document.getElementById('suppliersList');
-  if (!filtered.length) { el.innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-title">No Suppliers Found</div><div class="empty-sub">Tap + to add a supplier</div></div>`; return; }
-
-  const ICONS = { Bathroom:'🚿', Kitchen:'🍳', Timber:'🪵', Tools:'🔧', Fixings:'🔩', Insulation:'🧱', Roofing:'🏚', Electricals:'⚡', Plumbing:'🔧', Flooring:'🪵', Landscaping:'🌿', Other:'📦' };
-
-  el.innerHTML = filtered.map(s => {
-    const icon = ICONS[s.category] || '📦';
-    return `
-    <div class="card supplier-card" onclick="openDetail('supplier','${s.id}')">
-      <div class="supplier-card-body">
-        <div class="supplier-avatar">${icon}</div>
-        <div style="flex:1">
-          <div class="supplier-name">${s.name}</div>
-          <div class="supplier-cat">${s.category||'—'}</div>
-          <div class="supplier-meta">${[s.contact, s.price, s.delivery].filter(Boolean).join(' · ') || 'Tap to view details'}</div>
-        </div>
-        ${statusBadge(s.status||'Active')}
+  document.getElementById('detailHero').innerHTML=`
+    <button class="back-btn" onclick="closeDetail()" style="margin-bottom:14px;display:flex;align-items:center;gap:6px">← Back</button>
+    <div style="display:flex;align-items:flex-start;gap:14px">
+      <div class="avatar" style="width:56px;height:56px;font-size:22px;border-radius:14px">${initials(rec.name)}</div>
+      <div>
+        <div class="detail-name">${escHtml(rec.name)}</div>
+        <div class="detail-trade">${type==='contractor'?escHtml(rec.trade||'')+(rec.specialty?' · '+escHtml(rec.specialty):''):escHtml(rec.category||'—')}</div>
+        <span class="badge ${badgeCls(rec.status||'Active')}">${escHtml(rec.status||'Active')}</span>
       </div>
-    </div>`;
-  }).join('');
-}
+    </div>
+    ${insAlert}
+    <div class="detail-actions">${acts}</div>`;
 
-// ===================== DETAIL VIEW =====================
-let detailType = null, detailId = null;
+  function fg(title, rows){
+    return `<div class="fsec">${title}</div><div class="field-group">${rows.map(([k,v])=>`<div class="field-row"><div class="field-key">${k}</div><div class="field-val">${escHtml(v||'—')}</div></div>`).join('')}</div>`;
+  }
 
-function openDetail(type, id) {
-  const record = type === 'contractor' ? contractors.find(c => c.id === id) : suppliers.find(s => s.id === id);
-  if (!record) return;
-  detailType = type; detailId = id;
-
-  document.getElementById('detailAvatar').textContent = getInitials(record.name);
-  document.getElementById('detailName').textContent = record.name;
-  document.getElementById('detailBadgeWrap').innerHTML = statusBadge(record.status || 'Active');
-
-  if (type === 'contractor') {
-    document.getElementById('detailTrade').textContent = `${record.trade||''}${record.specialty ? ' · ' + record.specialty : ''}`;
-    const phone = fmtPhone(record.phone);
-    let acts = '';
-    if (phone) { acts += `<a class="detail-action-btn btn-call" href="tel:${phone}">📞 Call</a>`; acts += `<a class="detail-action-btn btn-whatsapp" href="https://wa.me/${phone.replace(/\s/g,'')}">💬 WhatsApp</a>`; }
-    if (record.email) acts += `<a class="detail-action-btn btn-email" href="mailto:${record.email}">✉️ Email</a>`;
-    acts += `<button class="detail-action-btn btn-edit" onclick="openEditForm()">✏️ Edit</button>`;
-    document.getElementById('detailActions').innerHTML = acts;
-
-    const fields = [
-      ['Contact', [['Phone', phone || '—'], ['Email', record.email || '—'], ['Website', record.website || '—']]],
-      ['Details', [['Coverage Area', record.area || '—'], ['VAT Registered', record.vat || '—'], ['Response Time', record.responseTime || '—']]],
-      ['Rates', [['Call-out Fee', record.callout ? `£${record.callout}` : '—'], ['Hourly Rate', record.hourly ? `£${record.hourly}` : '—'], ['Day Rate', record.day ? `£${record.day}` : '—']]],
-      ['Compliance', [['Insurance', record.insurance || '—'], ['Expiry Date', record.insExpiry || '—'], ['Certificates', record.certs || '—']]],
-      ['Assessment', [['Rating', record.rating ? `${record.rating}/5 ${stars(record.rating)}` : '—'], ['Reliability', record.reliability || '—']]],
-      ['Notes', [['Notes', record.notes || '—']]],
-    ];
-    document.getElementById('detailFields').innerHTML = fields.map(([title, rows]) =>
-      `<div class="form-section-title" style="margin-top:14px">${title}</div>
-       <div class="detail-field-group">${rows.map(([k,v]) => `<div class="detail-field"><div class="detail-field-key">${k}</div><div class="detail-field-val">${v}</div></div>`).join('')}</div>`
-    ).join('');
+  let fields='';
+  if(type==='contractor'){
+    fields+=fg('Contact',[['Phone',fmtPhone(rec.phone)||'—'],['Email',rec.email],['Website',rec.website]]);
+    fields+=fg('Details',[['Coverage',rec.area],['VAT',rec.vat],['Response',rec.responseTime]]);
+    fields+=fg('Rates',[['Call-out',rec.callout?'£'+rec.callout:''],['Hourly',rec.hourly?'£'+rec.hourly:''],['Day Rate',rec.day?'£'+rec.day:'']]);
+    fields+=fg('Compliance',[['Insurance',rec.insurance],['Expiry',rec.insExpiry],['Certificates',rec.certs]]);
+    fields+=fg('Assessment',[['Rating',rec.rating?rec.rating+'/5':''],['Reliability',rec.reliability]]);
+    if(rec.notes) fields+=fg('Notes',[['Notes',rec.notes]]);
   } else {
-    document.getElementById('detailTrade').textContent = record.category || '—';
-    const phone = fmtPhone(record.phone);
-    let acts = '';
-    if (phone) acts += `<a class="detail-action-btn btn-call" href="tel:${phone}">📞 Call</a>`;
-    if (record.email) acts += `<a class="detail-action-btn btn-email" href="mailto:${record.email}">✉️ Email</a>`;
-    acts += `<button class="detail-action-btn btn-edit" onclick="openEditForm()">✏️ Edit</button>`;
-    document.getElementById('detailActions').innerHTML = acts;
-
-    const fields = [
-      ['Contact', [['Contact Name', record.contact || '—'], ['Phone', phone || '—'], ['Email', record.email || '—'], ['Website', record.website || '—']]],
-      ['Ordering', [['Price Level', record.price || '—'], ['Delivery Time', record.delivery || '—'], ['Min. Order', record.minorder || '—'], ['Payment Terms', record.payment || '—']]],
-      ['Notes', [['Notes', record.notes || '—']]],
-    ];
-    document.getElementById('detailFields').innerHTML = fields.map(([title, rows]) =>
-      `<div class="form-section-title" style="margin-top:14px">${title}</div>
-       <div class="detail-field-group">${rows.map(([k,v]) => `<div class="detail-field"><div class="detail-field-key">${k}</div><div class="detail-field-val">${v}</div></div>`).join('')}</div>`
-    ).join('');
+    fields+=fg('Contact',[['Contact',rec.contact],['Phone',fmtPhone(rec.phone)||'—'],['Email',rec.email],['Website',rec.website]]);
+    fields+=fg('Ordering',[['Price Level',rec.price],['Delivery',rec.delivery],['Min Order',rec.minorder],['Payment',rec.payment]]);
+    if(rec.notes) fields+=fg('Notes',[['Notes',rec.notes]]);
   }
 
   // Log
-  const log = record.log || [];
-  document.getElementById('detailLog').innerHTML = log.length
-    ? [...log].reverse().map(e => `<div class="log-entry"><div class="log-dot"></div><div><div class="log-ts">${e.ts}</div><div class="log-note">${e.note}</div></div></div>`).join('')
-    : `<div style="padding:14px;color:var(--muted);font-size:13px">No log entries yet</div>`;
+  const log=[...(rec.log||[])].reverse();
+  fields+=`<div class="fsec">Activity Log</div><div class="field-group">`;
+  if(!log.length) fields+=`<div style="padding:14px;color:var(--muted);font-size:13px">No log entries yet</div>`;
+  else log.forEach(e=>{ fields+=`<div class="log-entry"><div class="log-dot"></div><div><div class="log-ts">${escHtml(e.ts)}</div><div class="log-note">${escHtml(e.note)}</div></div></div>`; });
+  fields+=`</div>`;
 
-  document.getElementById('detailOverlay').style.display = 'block';
-  document.getElementById('detailOverlay').scrollTop = 0;
+  fields+=`<button class="del-btn" onclick="confirmDelete()">🗑 Delete Record</button>`;
+
+  document.getElementById('detailFields').innerHTML=fields;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.getElementById('detailOverlay').scrollTop=0;
 }
 
-function closeDetail() {
-  document.getElementById('detailOverlay').style.display = 'none';
-  detailType = null; detailId = null;
+function closeDetail(){
+  document.getElementById('detailOverlay').classList.remove('open');
+  detailRecord=null; detailType=null;
 }
 
-function deleteCurrentRecord() {
-  if (!detailType || !detailId) return;
-  const name = detailType === 'contractor' ? contractors.find(c=>c.id===detailId)?.name : suppliers.find(s=>s.id===detailId)?.name;
-  showModal('Delete Record', `Are you sure you want to delete <strong>${name}</strong>? This cannot be undone.`, [
-    { label:'Yes, Delete', cls:'danger', action: () => {
-      if (detailType === 'contractor') { contractors = contractors.filter(c => c.id !== detailId); saveData('contractors', contractors); }
-      else { suppliers = suppliers.filter(s => s.id !== detailId); saveData('suppliers', suppliers); }
-      closeDetail(); closeModal(); toast('Record deleted', 'error');
-      if (currentScreen === 'contractors') renderContractors();
-      if (currentScreen === 'suppliers') renderSuppliers();
-    }},
-    { label:'Cancel', cls:'cancel', action: closeModal }
+function openEditFromDetail(){
+  closeDetail();
+  openAddForm(detailRecord, detailType);
+  // Re-set since closeDetail cleared them
+  detailRecord=null; detailType=null;
+}
+
+// ═══════════════════════════════════════════════════
+// ADD / EDIT FORM
+// ═══════════════════════════════════════════════════
+function openAddForm(rec, type){
+  editRecord=rec; editType=type||'contractor';
+  addFormType=editType;
+  document.getElementById('addOverlayTitle').textContent=rec?'Edit Record':'Add New';
+  renderAddForm();
+  document.getElementById('addOverlay').classList.add('open');
+  document.getElementById('addOverlay').scrollTop=0;
+}
+
+function closeAddForm(){
+  document.getElementById('addOverlay').classList.remove('open');
+  editRecord=null; editType=null;
+}
+
+function setAddFormType(t){
+  addFormType=t;
+  renderAddForm();
+}
+
+function renderAddForm(){
+  const r=editRecord||{};
+  const isEdit=!!editRecord;
+  const trOpts=trades.map(t=>`<option value="${escHtml(t)}"${r.trade===t?' selected':''}>${escHtml(t)}</option>`).join('');
+  const caOpts=cats.map(c=>`<option value="${escHtml(c)}"${r.category===c?' selected':''}>${escHtml(c)}</option>`).join('');
+
+  function sel(name, opts, val){
+    return `<select name="${name}">${opts.map(([v,l])=>`<option value="${v}"${val===v?' selected':''}>${l}</option>`).join('')}</select>`;
+  }
+  const statusOpts=[['Active','Active'],['Inactive','Inactive'],['Pending','Pending'],['New','New']];
+  const vatOpts=[['','Unknown'],['Yes','Yes'],['No','No']];
+  const insOpts=[['','Unknown'],['Yes','Yes'],['No','No']];
+  const ratingOpts=[['','—'],['5','⭐⭐⭐⭐⭐ 5'],['4','⭐⭐⭐⭐ 4'],['3','⭐⭐⭐ 3'],['2','⭐⭐ 2'],['1','⭐ 1']];
+  const relOpts=[['','—'],['Excellent','Excellent'],['Good','Good'],['Average','Average'],['Poor','Poor']];
+  const priceOpts=[['','—'],['Budget','Budget'],['Mid-range','Mid-range'],['Premium','Premium']];
+
+  let html='';
+
+  // Type toggle (only if adding new)
+  if(!isEdit){
+    html+=`<div class="type-toggle">
+      <button class="type-btn${addFormType==='contractor'?' active':''}" onclick="setAddFormType('contractor')">👷 Contractor</button>
+      <button class="type-btn${addFormType==='supplier'?' active':''}" onclick="setAddFormType('supplier')">📦 Supplier</button>
+    </div>`;
+  }
+
+  html+='<div class="form-wrap">';
+
+  if(addFormType==='contractor'){
+    html+=`
+    <div class="form-sec">Basic Info</div>
+    <div class="form-group"><label class="form-label">Full Name / Company *</label><input id="f_name" value="${escHtml(r.name||'')}"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Trade Type</label><select id="f_trade"><option value="">— Select —</option>${trOpts}</select></div>
+      <div class="form-group"><label class="form-label">Specialty</label><input id="f_specialty" value="${escHtml(r.specialty||'')}" placeholder="e.g. Flat Roofs"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Phone</label><input id="f_phone" type="tel" value="${escHtml(r.phone||'')}"></div>
+      <div class="form-group"><label class="form-label">Email</label><input id="f_email" type="email" value="${escHtml(r.email||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Coverage Area</label><input id="f_area" value="${escHtml(r.area||'')}" placeholder="e.g. North London"></div>
+      <div class="form-group"><label class="form-label">Status</label>${sel('f_status',statusOpts,r.status||'Active')}</div>
+    </div>
+    <div class="form-group"><label class="form-label">Website</label><input id="f_website" value="${escHtml(r.website||'')}" placeholder="www.example.com"></div>
+    <div class="form-sec">Rates</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Call-out Fee (£)</label><input id="f_callout" type="number" value="${escHtml(r.callout||'')}"></div>
+      <div class="form-group"><label class="form-label">Hourly Rate (£)</label><input id="f_hourly" type="number" value="${escHtml(r.hourly||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Day Rate (£)</label><input id="f_day" type="number" value="${escHtml(r.day||'')}"></div>
+      <div class="form-group"><label class="form-label">VAT Registered</label>${sel('f_vat',vatOpts,r.vat||'')}</div>
+    </div>
+    <div class="form-sec">Compliance</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Insurance</label>${sel('f_insurance',insOpts,r.insurance||'')}</div>
+      <div class="form-group"><label class="form-label">Insurance Expiry</label><input id="f_insExpiry" type="date" value="${escHtml(r.insExpiry||'')}"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Certificates Held</label><input id="f_certs" value="${escHtml(r.certs||'')}" placeholder="e.g. Gas Safe, NICEIC"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Rating (1–5)</label>${sel('f_rating',ratingOpts,r.rating||'')}</div>
+      <div class="form-group"><label class="form-label">Reliability</label>${sel('f_reliability',relOpts,r.reliability||'')}</div>
+    </div>
+    <div class="form-group"><label class="form-label">Notes</label><textarea id="f_notes" placeholder="Internal notes…">${escHtml(r.notes||'')}</textarea></div>
+    <button class="save-btn" onclick="saveContractor()">💾 ${isEdit?'Update Contractor':'Save Contractor'}</button>
+    ${isEdit?`<button class="del-btn" onclick="confirmDeleteEdit()">🗑 Delete Contractor</button>`:''}`;
+  } else {
+    html+=`
+    <div class="form-sec">Supplier Info</div>
+    <div class="form-group"><label class="form-label">Supplier Name *</label><input id="f_name" value="${escHtml(r.name||'')}" placeholder="e.g. Screwfix"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Category</label><select id="f_category"><option value="">— Select —</option>${caOpts}</select></div>
+      <div class="form-group"><label class="form-label">Status</label>${sel('f_status',statusOpts,r.status||'Active')}</div>
+    </div>
+    <div class="form-group"><label class="form-label">Contact Name</label><input id="f_contact" value="${escHtml(r.contact||'')}" placeholder="Account manager"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Phone</label><input id="f_phone" type="tel" value="${escHtml(r.phone||'')}"></div>
+      <div class="form-group"><label class="form-label">Email</label><input id="f_email" type="email" value="${escHtml(r.email||'')}"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Website</label><input id="f_website" value="${escHtml(r.website||'')}" placeholder="www.example.com"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Price Level</label>${sel('f_price',priceOpts,r.price||'')}</div>
+      <div class="form-group"><label class="form-label">Delivery Time</label><input id="f_delivery" value="${escHtml(r.delivery||'')}" placeholder="e.g. Next day"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Min. Order</label><input id="f_minorder" value="${escHtml(r.minorder||'')}" placeholder="e.g. £50"></div>
+      <div class="form-group"><label class="form-label">Payment Terms</label><input id="f_payment" value="${escHtml(r.payment||'')}" placeholder="e.g. Net 30"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Notes</label><textarea id="f_notes" placeholder="Notes…">${escHtml(r.notes||'')}</textarea></div>
+    <button class="save-btn" onclick="saveSupplier()">💾 ${isEdit?'Update Supplier':'Save Supplier'}</button>
+    ${isEdit?`<button class="del-btn" onclick="confirmDeleteEdit()">🗑 Delete Supplier</button>`:''}`;
+  }
+
+  html+='</div>';
+  document.getElementById('addFormContent').innerHTML=html;
+
+  // Bind select elements (can't use id on select in innerHTML safely, use name)
+  document.querySelectorAll('#addFormContent select[name]').forEach(el=>{
+    el.id='f_'+el.name.replace('f_','');
+  });
+}
+
+function gv(id){ const e=document.getElementById(id); return e?e.value.trim():'' }
+
+function saveContractor(){
+  const name=gv('f_name');
+  if(!name){ toast('Name is required','error'); return; }
+  const data={
+    name, trade:gv('f_trade'), specialty:gv('f_specialty'),
+    phone:gv('f_phone'), email:gv('f_email'), website:gv('f_website'),
+    area:gv('f_area'), callout:gv('f_callout'), hourly:gv('f_hourly'),
+    day:gv('f_day'), vat:gv('f_vat'), rating:gv('f_rating'),
+    reliability:gv('f_reliability'), notes:gv('f_notes'),
+    insurance:gv('f_insurance'), insExpiry:gv('f_insExpiry'), certs:gv('f_certs'),
+    status:gv('f_status'), updated:Date.now()
+  };
+  if(editRecord){
+    contractors=contractors.map(c=>c.id===editRecord.id?{...c,...data,log:[...(c.log||[]),{ts:fmtTs(),note:'Record updated'}]}:c);
+    toast('Contractor updated ✓','success');
+  } else {
+    contractors.push({...data,id:genId(),added:today(),log:[{ts:fmtTs(),note:'Contractor added'}]});
+    toast('Contractor saved ✓','success');
+  }
+  save('c',contractors);
+  closeAddForm();
+  goTo('contractors');
+}
+
+function saveSupplier(){
+  const name=gv('f_name');
+  if(!name){ toast('Name is required','error'); return; }
+  const data={
+    name, category:gv('f_category'), contact:gv('f_contact'),
+    phone:gv('f_phone'), email:gv('f_email'), website:gv('f_website'),
+    price:gv('f_price'), delivery:gv('f_delivery'), minorder:gv('f_minorder'),
+    payment:gv('f_payment'), notes:gv('f_notes'), status:gv('f_status'), updated:Date.now()
+  };
+  if(editRecord){
+    suppliers=suppliers.map(s=>s.id===editRecord.id?{...s,...data,log:[...(s.log||[]),{ts:fmtTs(),note:'Record updated'}]}:s);
+    toast('Supplier updated ✓','success');
+  } else {
+    suppliers.push({...data,id:genId(),added:today(),log:[{ts:fmtTs(),note:'Supplier added'}]});
+    toast('Supplier saved ✓','success');
+  }
+  save('s',suppliers);
+  closeAddForm();
+  goTo('suppliers');
+}
+
+// ═══════════════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════════════
+function confirmDelete(){
+  if(!detailRecord) return;
+  showModal('Delete Record',`Delete <strong>${escHtml(detailRecord.name)}</strong>? This cannot be undone.`,[
+    {label:'Yes, Delete',cls:'mbtn mbtn-danger',fn:()=>{ doDelete(detailType,detailRecord.id); closeModal(); closeDetail(); }},
+    {label:'Cancel',cls:'mbtn mbtn-cancel',fn:closeModal}
+  ]);
+}
+function confirmDeleteEdit(){
+  if(!editRecord) return;
+  showModal('Delete Record',`Delete <strong>${escHtml(editRecord.name)}</strong>? This cannot be undone.`,[
+    {label:'Yes, Delete',cls:'mbtn mbtn-danger',fn:()=>{ doDelete(addFormType,editRecord.id); closeModal(); closeAddForm(); }},
+    {label:'Cancel',cls:'mbtn mbtn-cancel',fn:closeModal}
+  ]);
+}
+function doDelete(type, id){
+  if(type==='contractor'){ contractors=contractors.filter(c=>c.id!==id); save('c',contractors); goTo('contractors'); }
+  else { suppliers=suppliers.filter(s=>s.id!==id); save('s',suppliers); goTo('suppliers'); }
+  toast('Record deleted','error');
+}
+
+// ═══════════════════════════════════════════════════
+// SETTINGS ACTIONS
+// ═══════════════════════════════════════════════════
+function addListItem(key){
+  const inp=document.getElementById('inp-'+key);
+  const val=inp.value.trim();
+  const list=key==='trades'?trades:cats;
+  if(!val||list.includes(val)) return;
+  if(key==='trades'){ trades=[...trades,val]; save('tr',trades); }
+  else { cats=[...cats,val]; save('ca',cats); }
+  inp.value='';
+  renderSettings();
+}
+function removeListItem(key, idx){
+  if(key==='trades'){ trades=trades.filter((_,i)=>i!==idx); save('tr',trades); }
+  else { cats=cats.filter((_,i)=>i!==idx); save('ca',cats); }
+  renderSettings();
+}
+function exportCSV(){
+  let csv='Type,Name,Trade/Category,Specialty,Phone,Email,Website,Area,Callout,Hourly,Day,VAT,Rating,Reliability,Insurance,InsExpiry,Certs,Status,Notes\n';
+  contractors.forEach(c=>{csv+=`contractor,${[c.name,c.trade,c.specialty,c.phone,c.email,c.website,c.area,c.callout,c.hourly,c.day,c.vat,c.rating,c.reliability,c.insurance,c.insExpiry,c.certs,c.status,c.notes].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(',')}\n`;});
+  suppliers.forEach(s=>{csv+=`supplier,${[s.name,s.category,'',s.phone,s.email,s.website,'','','','','','','','','','',s.status,s.notes].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(',')}\n`;});
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download=`tradebook_${today()}.csv`;
+  a.click();
+  toast('CSV exported ✓','success');
+}
+function confirmReset(){
+  showModal('Reset All Data','This will delete ALL contractors, suppliers and settings. Cannot be undone.',[
+    {label:'Yes, Reset Everything',cls:'mbtn mbtn-danger',fn:()=>{ Object.values(KEYS).forEach(k=>localStorage.removeItem(k)); location.reload(); }},
+    {label:'Cancel',cls:'mbtn mbtn-cancel',fn:closeModal}
   ]);
 }
 
-// ===================== ADD / EDIT FORM =====================
-let editMode = false, editId = null, editType = null;
-let addFormType = 'contractor';
-
-function setAddType(type) {
-  addFormType = type;
-  document.getElementById('addTypeContractor').classList.toggle('active', type === 'contractor');
-  document.getElementById('addTypeSupplier').classList.toggle('active', type === 'supplier');
-  document.getElementById('addFormContractor').style.display = type === 'contractor' ? 'block' : 'none';
-  document.getElementById('addFormSupplier').style.display  = type === 'supplier'   ? 'block' : 'none';
-}
-
-function populateSelects() {
-  const tradeEl = document.getElementById('add_trade');
-  tradeEl.innerHTML = ['', ...lists.tradeTypes].map(t => `<option value="${t}">${t||'— Select —'}</option>`).join('');
-  const catEl = document.getElementById('sadd_category');
-  catEl.innerHTML = ['', ...lists.supplyCategories].map(c => `<option value="${c}">${c||'— Select —'}</option>`).join('');
-}
-
-function resetAddForm() {
-  editMode = false; editId = null; editType = null;
-  populateSelects();
-  ['add_name','add_specialty','add_phone','add_email','add_area','add_callout','add_hourly','add_day','add_website','add_notes','add_insExpiry','add_certs'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
-  ['add_trade','add_status','add_vat','add_insurance','add_rating','add_reliability'].forEach(id => { const el = document.getElementById(id); if(el) el.selectedIndex=0; });
-  ['sadd_name','sadd_contact','sadd_phone','sadd_email','sadd_website','sadd_delivery','sadd_minorder','sadd_payment','sadd_notes'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
-  ['sadd_category','sadd_status','sadd_price'].forEach(id => { const el = document.getElementById(id); if(el) el.selectedIndex=0; });
-  setAddType('contractor');
-  const h = document.querySelector('#screen-add .type-toggle');
-  if (h) h.style.display = 'flex';
-}
-
-function openEditForm() {
-  const record = detailType === 'contractor' ? contractors.find(c=>c.id===detailId) : suppliers.find(s=>s.id===detailId);
-  if (!record) return;
-  editMode = true; editId = detailId; editType = detailType;
-  navigate('add');
-  populateSelects();
-  if (detailType === 'contractor') {
-    setAddType('contractor');
-    document.querySelector('#screen-add .type-toggle').style.display = 'none';
-    const f = (id, v) => { const el=document.getElementById(id); if(el) el.value=v||''; };
-    f('add_name', record.name); f('add_specialty', record.specialty); f('add_phone', record.phone);
-    f('add_email', record.email); f('add_area', record.area); f('add_callout', record.callout);
-    f('add_hourly', record.hourly); f('add_day', record.day); f('add_website', record.website);
-    f('add_notes', record.notes); f('add_insExpiry', record.insExpiry); f('add_certs', record.certs);
-    document.getElementById('add_trade').value = record.trade || '';
-    document.getElementById('add_status').value = record.status || 'Active';
-    document.getElementById('add_vat').value = record.vat || '';
-    document.getElementById('add_insurance').value = record.insurance || '';
-    document.getElementById('add_rating').value = record.rating || '';
-    document.getElementById('add_reliability').value = record.reliability || '';
-  } else {
-    setAddType('supplier');
-    document.querySelector('#screen-add .type-toggle').style.display = 'none';
-    const f = (id, v) => { const el=document.getElementById(id); if(el) el.value=v||''; };
-    f('sadd_name', record.name); f('sadd_contact', record.contact); f('sadd_phone', record.phone);
-    f('sadd_email', record.email); f('sadd_website', record.website); f('sadd_delivery', record.delivery);
-    f('sadd_minorder', record.minorder); f('sadd_payment', record.payment); f('sadd_notes', record.notes);
-    document.getElementById('sadd_category').value = record.category || '';
-    document.getElementById('sadd_status').value = record.status || 'Active';
-    document.getElementById('sadd_price').value = record.price || '';
-  }
-}
-
-function saveContractor() {
-  const name = document.getElementById('add_name').value.trim();
-  if (!name) { toast('Name is required', 'error'); return; }
-  const g = id => document.getElementById(id).value;
-  const data = {
-    name, trade: g('add_trade'), specialty: g('add_specialty'),
-    phone: g('add_phone'), email: g('add_email'), website: g('add_website'),
-    area: g('add_area'), callout: g('add_callout'), hourly: g('add_hourly'),
-    day: g('add_day'), vat: g('add_vat'), rating: g('add_rating'),
-    reliability: g('add_reliability'), notes: g('add_notes'),
-    insurance: g('add_insurance'), insExpiry: g('add_insExpiry'), certs: g('add_certs'),
-    status: g('add_status'), type: 'contractor', updated: Date.now()
-  };
-  if (editMode && editId) {
-    const idx = contractors.findIndex(c => c.id === editId);
-    if (idx >= 0) {
-      const existing = contractors[idx];
-      contractors[idx] = { ...existing, ...data, log: [...(existing.log||[]), {ts:fmtTs(), note:'Record updated'}] };
-    }
-    toast('Contractor updated ✓', 'success');
-  } else {
-    data.id = genId(); data.added = today(); data.log = [{ts:fmtTs(), note:'Contractor added'}];
-    contractors.push(data);
-    toast('Contractor saved ✓', 'success');
-  }
-  saveData('contractors', contractors);
-  if (config.autoSync && config.scriptUrl) syncWithSheets();
-  navigate('contractors');
-}
-
-function saveSupplier() {
-  const name = document.getElementById('sadd_name').value.trim();
-  if (!name) { toast('Name is required', 'error'); return; }
-  const g = id => document.getElementById(id).value;
-  const data = {
-    name, category: g('sadd_category'), contact: g('sadd_contact'),
-    phone: g('sadd_phone'), email: g('sadd_email'), website: g('sadd_website'),
-    price: g('sadd_price'), delivery: g('sadd_delivery'), minorder: g('sadd_minorder'),
-    payment: g('sadd_payment'), notes: g('sadd_notes'), status: g('sadd_status'),
-    type: 'supplier', updated: Date.now()
-  };
-  if (editMode && editId) {
-    const idx = suppliers.findIndex(s => s.id === editId);
-    if (idx >= 0) {
-      const existing = suppliers[idx];
-      suppliers[idx] = { ...existing, ...data, log: [...(existing.log||[]), {ts:fmtTs(), note:'Record updated'}] };
-    }
-    toast('Supplier updated ✓', 'success');
-  } else {
-    data.id = genId(); data.added = today(); data.log = [{ts:fmtTs(), note:'Supplier added'}];
-    suppliers.push(data);
-    toast('Supplier saved ✓', 'success');
-  }
-  saveData('suppliers', suppliers);
-  if (config.autoSync && config.scriptUrl) syncWithSheets();
-  navigate('suppliers');
-}
-
-// ===================== SETTINGS =====================
-function renderSettings() {
-  document.getElementById('scriptUrl').value = config.scriptUrl || '';
-  document.getElementById('autoSyncToggle').checked = !!config.autoSync;
-  renderChips('tradeTypes');
-  renderChips('supplyCategories');
-
-  // Apps Script code
-  const code = `function doPost(e) {
-  var output = ContentService.createTextOutput();
-  output.setMimeType(ContentService.MimeType.JSON);
-  
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var payload = JSON.parse(e.postData.contents);
-    
-    if (payload.contractors) {
-      upsertSheet(ss, 'Contractors', payload.contractors, ['id','name','trade','specialty','phone','email','website','area','callout','hourly','day','vat','rating','reliability','notes','insurance','insExpiry','certs','status','added']);
-    }
-    if (payload.suppliers) {
-      upsertSheet(ss, 'Suppliers', payload.suppliers, ['id','name','category','contact','phone','email','website','price','delivery','minorder','payment','status','notes','added']);
-    }
-    
-    output.setContent(JSON.stringify({status:'ok'}));
-  } catch(err) {
-    output.setContent(JSON.stringify({status:'error', message: err.toString()}));
-  }
-  return output;
-}
-
-function doGet(e) {
-  var output = ContentService.createTextOutput();
-  
-  try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    
-    // Handle data payload via GET (CORS workaround)
-    if (e.parameter.data) {
-      var payload = JSON.parse(decodeURIComponent(e.parameter.data));
-      if (payload.contractors) {
-        upsertSheet(ss, 'Contractors', payload.contractors, ['id','name','trade','specialty','phone','email','website','area','callout','hourly','day','vat','rating','reliability','notes','insurance','insExpiry','certs','status','added']);
-      }
-      if (payload.suppliers) {
-        upsertSheet(ss, 'Suppliers', payload.suppliers, ['id','name','category','contact','phone','email','website','price','delivery','minorder','payment','status','notes','added']);
-      }
-      var result = JSON.stringify({status:'ok'});
-      if (e.parameter.callback) {
-        output.setMimeType(ContentService.MimeType.JAVASCRIPT);
-        output.setContent(e.parameter.callback + '(' + result + ')');
-      } else {
-        output.setMimeType(ContentService.MimeType.JSON);
-        output.setContent(result);
-      }
-      return output;
-    }
-    
-    // JSONP test/fetch
-    if (e.parameter.callback) {
-      output.setMimeType(ContentService.MimeType.JAVASCRIPT);
-      output.setContent(e.parameter.callback + '(' + JSON.stringify({status:'ok'}) + ')');
-      return output;
-    }
-    
-    output.setMimeType(ContentService.MimeType.JSON);
-    output.setContent(JSON.stringify({status:'ok'}));
-  } catch(err) {
-    output.setMimeType(ContentService.MimeType.JSON);
-    output.setContent(JSON.stringify({status:'error', message: err.toString()}));
-  }
-  return output;
-}
-
-function upsertSheet(ss, name, records, cols) {
-  var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
-  if (sheet.getLastRow() === 0) sheet.appendRow(cols);
-  var data = sheet.getDataRange().getValues();
-  var headers = data[0];
-  records.forEach(function(rec) {
-    var found = false;
-    for (var i = 1; i < data.length; i++) {
-      if (String(data[i][headers.indexOf('id')]) === String(rec.id)) {
-        var row = cols.map(function(c){ return rec[c] !== undefined ? rec[c] : ''; });
-        sheet.getRange(i+1, 1, 1, row.length).setValues([row]);
-        found = true; break;
-      }
-    }
-    if (!found) {
-      sheet.appendRow(cols.map(function(c){ return rec[c] !== undefined ? rec[c] : ''; }));
-    }
-  });
-}
-
-function sheetToArr(ss, name) {
-  var sheet = ss.getSheetByName(name);
-  if (!sheet || sheet.getLastRow() < 2) return [];
-  var data = sheet.getDataRange().getValues();
-  var headers = data[0];
-  return data.slice(1).map(function(row) {
-    var obj = {};
-    headers.forEach(function(h, i){ obj[h] = row[i]; });
-    return obj;
-  });
-}`;
-  document.getElementById('appsScriptCode').textContent = code;
-}
-
-function saveConfig() {
-  config.scriptUrl = document.getElementById('scriptUrl').value.trim();
-  config.autoSync = document.getElementById('autoSyncToggle').checked;
-  saveData('config', config);
-}
-
-function renderChips(key) {
-  const items = lists[key] || [];
-  document.getElementById(`chips_${key}`).innerHTML = items.map((item, i) =>
-    `<div class="chip">${item}<span class="chip-remove" onclick="removeListItem('${key}',${i})">×</span></div>`
-  ).join('');
-}
-
-function addListItem(key) {
-  const inp = document.getElementById(`input_${key}`);
-  const val = inp.value.trim();
-  if (!val || lists[key].includes(val)) return;
-  lists[key].push(val);
-  saveData('lists', lists);
-  inp.value = '';
-  renderChips(key);
-  populateSelects();
-}
-
-function removeListItem(key, idx) {
-  lists[key].splice(idx, 1);
-  saveData('lists', lists);
-  renderChips(key);
-  populateSelects();
-}
-
-function copyAppsScript() {
-  const code = document.getElementById('appsScriptCode').textContent;
-  navigator.clipboard.writeText(code).then(() => toast('Code copied to clipboard!', 'success')).catch(() => toast('Copy failed — select manually', 'error'));
-}
-
-function testConnection() {
-  const url = document.getElementById('scriptUrl').value.trim();
-  if (!url) { toast('Enter your Apps Script URL first', 'error'); return; }
-  setSyncing(true);
-  let done = false;
-  const cb = 'tb_test_' + Date.now();
-  const s = document.createElement('script');
-  s.src = url + '?callback=' + cb + '&t=' + Date.now();
-  window[cb] = function(data) {
-    if (done) return; done = true;
-    delete window[cb];
-    if (document.body.contains(s)) document.body.removeChild(s);
-    setSyncing(false);
-    toast(data.status==='ok' ? '✅ Connected!' : '❌ Error: ' + (data.message||'unknown'), data.status==='ok'?'success':'error', 3500);
-  };
-  s.onerror = function() {
-    if (done) return; done = true;
-    delete window[cb];
-    setSyncing(false);
-    fetch(url + '?t=' + Date.now(), { mode: 'no-cors' })
-      .then(function() { toast('✅ URL reachable — sync active!', 'success', 3500); })
-      .catch(function() { toast('❌ Cannot reach URL — check it is correct', 'error', 3500); });
-  };
-  document.body.appendChild(s);
-  setTimeout(function() {
-    if (done) return; done = true;
-    delete window[cb];
-    if (document.body.contains(s)) document.body.removeChild(s);
-    setSyncing(false);
-    fetch(url + '?t=' + Date.now(), { mode: 'no-cors' })
-      .then(function() { toast('✅ URL reachable — sync active!', 'success', 3500); })
-      .catch(function() { toast('❌ Timeout — URL may be incorrect', 'error', 3500); });
-  }, 6000);
-}
-
-// ===================== SYNC =====================
-function setSyncing(on) {
-  const p = document.getElementById('syncPill');
-  document.getElementById('syncLabel').textContent = on ? 'Syncing…' : 'Sync';
-  p.className = 'sync-pill' + (on ? ' syncing' : '');
-}
-
-function manualSync() {
-  if (!config.scriptUrl) { navigate('settings'); toast('Set your Apps Script URL first', 'info'); return; }
-  syncWithSheets();
-}
-
-function syncWithSheets() {
-  if (!config.scriptUrl) return;
-  setSyncing(true);
-  syncBatch(contractors, 'contractors', function(ok1) {
-    if (!ok1) { setSyncing(false); toast('❌ Sync failed — contractors', 'error'); return; }
-    syncBatch(suppliers, 'suppliers', function(ok2) {
-      setSyncing(false);
-      if (ok2) toast('✅ Synced to Google Sheets!', 'success');
-      else toast('❌ Sync failed — suppliers', 'error');
-    });
-  });
-}
-
-function syncBatch(records, type, cb) {
-  if (!records || records.length === 0) { cb(true); return; }
-  var done = false;
-  var callbackName = 'tb_sync_' + type + '_' + Date.now();
-  var payload = {};
-  payload[type] = records;
-  var encoded = encodeURIComponent(JSON.stringify(payload));
-  var url = config.scriptUrl + '?callback=' + callbackName + '&data=' + encoded;
-  
-  // If URL too long, split into chunks of 10
-  if (url.length > 6000 && records.length > 10) {
-    var chunks = [];
-    for (var i = 0; i < records.length; i += 10) chunks.push(records.slice(i, i+10));
-    var idx = 0;
-    function nextChunk() {
-      if (idx >= chunks.length) { cb(true); return; }
-      var p = {}; p[type] = chunks[idx++];
-      syncBatch(p[type], type, function(ok) { if (ok) nextChunk(); else cb(false); });
-    }
-    nextChunk();
-    return;
-  }
-
-  var s = document.createElement('script');
-  s.src = url;
-  window[callbackName] = function(data) {
-    if (done) return; done = true;
-    delete window[callbackName];
-    if (document.body.contains(s)) document.body.removeChild(s);
-    cb(data && data.status === 'ok');
-  };
-  s.onerror = function() {
-    if (done) return; done = true;
-    delete window[callbackName];
-    if (document.body.contains(s)) document.body.removeChild(s);
-    cb(false);
-  };
-  document.body.appendChild(s);
-  setTimeout(function() {
-    if (done) return; done = true;
-    delete window[callbackName];
-    if (document.body.contains(s)) document.body.removeChild(s);
-    cb(false);
-  }, 20000);
-}
-
-function mergeRecords(key, incoming) {
-  const local = key === 'contractors' ? contractors : suppliers;
-  incoming.forEach(remote => {
-    const idx = local.findIndex(l => l.id === remote.id);
-    if (idx >= 0) { if ((remote.updated||0) > (local[idx].updated||0)) local[idx] = {...local[idx], ...remote}; }
-    else { local.push(remote); }
-  });
-  saveData(key, local);
-  if (key === 'contractors') contractors = local;
-  else suppliers = local;
-}
-
-// ===================== EXPORT =====================
-function exportCSV() {
-  let csv = 'Type,Name,Trade/Category,Specialty,Phone,Email,Website,Area,Callout,Hourly,Day,VAT,Rating,Reliability,Insurance,InsExpiry,Certs,Status,Notes\n';
-  contractors.forEach(c => {
-    csv += `contractor,${[c.name,c.trade,c.specialty,c.phone,c.email,c.website,c.area,c.callout,c.hourly,c.day,c.vat,c.rating,c.reliability,c.insurance,c.insExpiry,c.certs,c.status,c.notes].map(v => `"${(v||'').replace(/"/g,'""')}"`).join(',')}\n`;
-  });
-  suppliers.forEach(s => {
-    csv += `supplier,${[s.name,s.category,'',s.phone,s.email,s.website,'','','','','','','','','',' ',s.status,s.notes].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(',')}\n`;
-  });
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = `tradebook_export_${today()}.csv`;
-  a.click();
-  toast('CSV exported ✓', 'success');
-}
-
-// ===================== MODAL =====================
-function showModal(title, body, btns) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = body;
-  document.getElementById('modalBtns').innerHTML = btns.map((b,i) =>
-    `<button class="modal-btn ${b.cls}" id="mbtn${i}">${b.label}</button>`
-  ).join('');
-  btns.forEach((b,i) => document.getElementById(`mbtn${i}`).onclick = b.action);
+// ═══════════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════════
+function showModal(title, body, btns){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=body;
+  document.getElementById('modalBtns').innerHTML=btns.map((b,i)=>`<button class="${b.cls}" id="mb${i}">${b.label}</button>`).join('');
+  btns.forEach((b,i)=>{ document.getElementById('mb'+i).onclick=b.fn; });
   document.getElementById('modal').classList.add('open');
 }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
 
-function closeModal() { document.getElementById('modal').classList.remove('open'); }
-document.getElementById('modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
-
-function confirmReset() {
-  showModal('Reset All Data', 'This will clear ALL local data — contractors, suppliers, and settings. This cannot be undone.', [
-    { label:'Yes, Reset Everything', cls:'danger', action: () => {
-      Object.values(KEYS).forEach(k => localStorage.removeItem(k));
-      location.reload();
-    }},
-    { label:'Cancel', cls:'cancel', action: closeModal }
-  ]);
+// ═══════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════
+function escHtml(s){
+  if(s===null||s===undefined) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// ===================== QUICK NAV FROM SUPPLIERS SCREEN =====================
-// Allow + on suppliers tab to open supplier add form directly
-document.getElementById('nav-suppliers').addEventListener('dblclick', () => {
-  navigate('add'); setAddType('supplier');
-});
-
-// ===================== INIT =====================
-renderDash();
-if (config.autoSync && config.scriptUrl) syncWithSheets();
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+render();
 </script>
 </body>
 </html>
